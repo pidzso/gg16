@@ -1,0 +1,1081 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{plain}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\C}{\mathcal{C}}
+\newcommand{\CC}{\mathcal{C}_3}
+\newcommand{\PP}{\mathcal{P}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\GG}{\mathcal{G}}
+\newcommand{\KK}{\mathcal{K}}
+\newcommand{\DCG}{\operatorname{DCG}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Ia}{I_\alpha}
+\newcommand{\Ib}{I_\beta}
+
+\tikzset{pt/.style={circle,fill,inner sep=1.1pt},op/.style={circle,draw,fill=white,inner sep=1.1pt},
+mA/.style={line width=1.3pt,red!75!black},mB/.style={line width=1.3pt,blue!70!black,dash pattern=on 3pt off 1.6pt},
+tr/.style={line width=0.7pt,green!45!black},hl/.style={line width=0.3pt,gray}}
+\setlength{\intextsep}{9pt plus 2pt}\setlength{\textfloatsep}{12pt plus 2pt}\setlength{\abovecaptionskip}{5pt}\setlength{\topsep}{5pt plus 2pt minus 2pt}\setlength{\leftmargini}{2.85em}
+
+\title{Connectivity and diameter of the disjoint compatibility graphs of plane perfect matchings}
+\author{Bal\'azs Pej\'o\\[2pt] {\small CrySyS Lab, Budapest University of Technology and Economics, Budapest, Hungary}\\ {\small\texttt{pejo@crysys.hu}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $S$ be a set of $2n$ points in the plane, no three on a line. Two plane perfect matchings of $S$ are adjacent in the graph $\DCG_S(\HH)$ if some member of the family $\HH$ of plane graphs on $S$ shares no edge with and crosses no edge of either. Aichholzer, Obmann, Pat\'ak, Perz, Tkadlec and Vogtenhuber asked whether this graph is connected for spanning trees and general $S$, and for spanning paths and some $S$. We answer both questions. For trees and $2n\ge6$ it is disconnected exactly if $S$ is in convex position and $2n\in\{6,8\}$. Its diameter is $O(\log n)$, and for suitable $S$ at least $(\frac12-o(1))\ln n/\ln\ln n$. For paths it is connected for every double circle, with diameter at most $6$, and at least $3$ for $n=18$, $n=20$ and $n\ge22$. It has an isolated vertex if $S$ has $h$ hull points, $i$ interior points and $h\ge\max(12,3i+9)$, and, with probability tending to $1$, for independent uniform random points in a convex body with a $C^2$ boundary arc of positive curvature. For caterpillars it is connected if $S$ has exactly one interior point and $2n\ge6$, or is a generalized double circle and $2n\ge10$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} plane perfect matching, disjoint compatible graphs, plane spanning tree, plane spanning path, caterpillar, double circle, reconfiguration.
+
+\noindent\textbf{MSC 2020:} 05C10 (primary); 05C12, 05C40, 05C70, 52C35 (secondary).
+
+\section{Introduction}\label{sec:intro}
+
+Take an even number of points in the plane and join them in pairs by segments that do not cross. There are many ways to do this, and one can ask how to pass from one of them to another through small, controlled changes. In this paper two such pairings count as neighbours if a single tree, or a single path, through all the points avoids both of them. We determine for trees when every pairing can be reached from every other one, and we find point sets for which this holds for paths.
+
+\subsection{The question}
+
+Throughout, $S$ is a set of $2n$ points in the plane, no three on a line. A \emph{geometric graph} on $S$ has the vertex set $S$ and straight segments as edges; it is \emph{plane} if no two of its edges cross. A \emph{matching} of $S$ is in this paper always a plane perfect matching: $n$ pairwise disjoint segments that cover $S$. Two geometric graphs on $S$ are \emph{compatible} if no edge of one crosses an edge of the other, and \emph{disjoint compatible} if they also have no common edge.
+
+Let $\HH$ be a family of plane geometric graphs on $S$. The \emph{disjoint $\HH$-compatibility graph} $\DCG_S(\HH)$ was introduced by Aichholzer, Obmann, Pat\'ak, Perz, Tkadlec and Vogtenhuber \cite{AOPPTV22}. Its vertices are the matchings of $S$, and two matchings are adjacent if some member of $\HH$ is disjoint compatible to both. The two matchings may cross each other or have common edges. We consider the following families (Figure~\ref{fig:families}): the family $\T$ of the plane spanning trees of $S$; the family $\C$ of the plane spanning \emph{caterpillars}, that is, trees with a path, the \emph{spine}, that contains an end of every edge, where the edges outside the spine are called \emph{legs}; the family $\CC$ of the plane spanning \emph{one-legged} caterpillars, in which every spine vertex has at most one leg; and the family $\PP$ of the plane spanning paths. As $\PP\subset\CC\subset\C\subset\T$, a connected graph for one family gives a connected graph for each larger one.
+
+\begin{figure}[ht]
+\centering
+\newcommand{\famset}{\coordinate (0) at (93,1);\coordinate (1) at (31,79);\coordinate (2) at (88,77);\coordinate (3) at (62,30);\coordinate (4) at (19,38);\coordinate (5) at (2,8);\coordinate (6) at (13,62);\coordinate (7) at (85,57);\coordinate (8) at (98,35);\coordinate (9) at (62,11);
+\foreach \a/\b in {0/9,1/4,2/7,3/8,5/6}{\draw[mA] (\a)--(\b);}\foreach \a/\b in {0/5,1/7,2/8,3/6,4/9}{\draw[mB] (\a)--(\b);}}
+\begin{tikzpicture}[x=0.037cm,y=0.037cm]
+\begin{scope}\famset\foreach \a/\b in {0/8,1/2,1/3,1/6,3/4,3/9,4/5,7/8,8/9}{\draw[tr] (\a)--(\b);}\foreach \i in {0,...,9}{\node[pt] at (\i){};}\end{scope}
+\begin{scope}[xshift=5cm]\famset\foreach \a/\b in {0/4,0/8,1/2,1/3,1/8,4/5,4/6,5/9,7/8}{\draw[tr] (\a)--(\b);}\foreach \i in {0,...,9}{\node[pt] at (\i){};}\end{scope}
+\begin{scope}[xshift=10cm]\famset\foreach \a/\b in {0/8,1/2,1/6,3/7,3/9,4/5,4/6,5/9,7/8}{\draw[tr] (\a)--(\b);}\foreach \i in {0,...,9}{\node[pt] at (\i){};}\end{scope}
+\end{tikzpicture}
+\caption{Two matchings of ten points (thick, solid and dashed) that cross each other, and a plane spanning tree, caterpillar and path (thin) that are disjoint compatible to both.}\label{fig:families}
+\end{figure}
+
+For $S$ in convex position, \cite{AOPPTV22} shows that $\DCG_S(\T)$ is connected with diameter at most $5$ for $2n\ge10$, that $\DCG_S(\C)$ and $\DCG_S(\CC)$ are connected for $2n\ge10$, and that $\DCG_S(\PP)$ is disconnected. The paper then asks ``whether $\DCG_S(\T)$ is connected for general point sets, and whether there exist point sets $S$ such that $\DCG_S(\PP)$ is connected'' \cite[Section~6]{AOPPTV22}. The first question was already posed in \cite{AOPPT20}. We answer both.
+
+\subsection{Results}
+
+A point of $S$ on the boundary of the convex hull $\conv S$ is a \emph{hull point}; the other points are \emph{interior points}.
+
+\begin{mainthm}\label{thm:A}
+Let $2n\ge6$. The graph $\DCG_S(\T)$ is disconnected if and only if $S$ is in convex position and $2n\in\{6,8\}$.
+\end{mainthm}
+
+\begin{mainthm}\label{thm:B}
+\textup{(a)} There is a constant $c$ such that for every $S$ with $2n\ge10$ points the diameter of $\DCG_S(\T)$ is at most $c\log n$.
+
+\textup{(b)} For every $d\ge1$ and every $n$ with $2n\ge(2d+8)(d+1)^d$ there are a set $S$ of $2n$ points and two matchings $H$ and $V$ of $S$ such that for every family $\HH$ of plane geometric graphs on $S$ without isolated vertices the distance of $H$ and $V$ in $\DCG_S(\HH)$ is at least $(d+2)/2$, possibly infinite. So the largest diameter of $\DCG_S(\T)$ over the sets $S$ of $2n$ points is at least $(\frac12-o(1))\ln n/\ln\ln n$.
+\end{mainthm}
+
+For paths we use a well-known configuration. Let $n\ge3$. A \emph{double circle} on $2n$ points consists of hull points $p_0,\dots,p_{n-1}$ in cyclic order and interior points $q_0,\dots,q_{n-1}$ such that, with indices modulo $n$, all points other than $p_j,q_j,p_{j+1}$ lie strictly on the side of the line $p_jq_j$ that does not contain $p_{j+1}$, and strictly on the side of the line $q_jp_{j+1}$ that does not contain $p_j$. One obtains such a set from a convex $n$-gon by placing a point just inside each side; Figure~\ref{fig:six} shows one on six points.
+
+\begin{mainthm}\label{thm:C}
+Let $n\ge3$ and let $S$ be a double circle on $2n$ points. Then $\DCG_S(\PP)$ is connected and its diameter is at most $6$. The diameter is $2$ for $3\le n\le8$, and it is at least $3$ for $n=18$, $n=20$ and every $n\ge22$.
+\end{mainthm}
+
+\begin{figure}[ht]
+\centering
+\newcommand{\sixpan}[5]{\begin{scope}[shift={(#1,#2)}]\coordinate (0) at (0,0);\coordinate (1) at (12,0);\coordinate (2) at (6,12);\coordinate (3) at (5,1);\coordinate (4) at (8,5);\coordinate (5) at (3,5);
+\foreach \a/\b in {#4}{\draw[mA] (\a)--(\b);}\draw[tr] #3;\foreach \i in {0,...,5}{\node[pt,inner sep=0.9pt] at (\i){};}\node[font=\scriptsize] at (6,-2.6) {$#5$};\end{scope}}
+\begin{tikzpicture}[x=0.118cm,y=0.118cm]
+\sixpan{0}{0}{(0)--(1)--(2)--(4)--(3)--(5)}{0/2,1/3,4/5}{1}
+\sixpan{16}{0}{(0)--(1)--(2)--(4)--(3)--(5)}{0/3,1/4,2/5}{2}
+\sixpan{32}{0}{(0)--(1)--(2)--(4)--(3)--(5)}{0/5,1/4,2/3}{3}
+\sixpan{56}{0}{(0)--(1)--(3)--(4)--(2)--(5)}{0/5,1/4,2/3}{3}
+\sixpan{72}{0}{(0)--(1)--(3)--(4)--(2)--(5)}{0/2,1/4,3/5}{4}
+\sixpan{88}{0}{(0)--(1)--(3)--(4)--(2)--(5)}{0/3,1/2,4/5}{5}
+\sixpan{0}{-20}{(3)--(5)--(2)--(0)--(1)--(4)}{0/3,1/2,4/5}{5}
+\sixpan{16}{-20}{(3)--(5)--(2)--(0)--(1)--(4)}{0/3,1/5,2/4}{6}
+\sixpan{32}{-20}{(3)--(5)--(2)--(0)--(1)--(4)}{0/5,1/2,3/4}{7}
+\sixpan{48}{-20}{(3)--(5)--(2)--(0)--(1)--(4)}{0/5,1/3,2/4}{8}
+\sixpan{70}{-20}{(3)--(0)--(2)--(1)--(4)--(5)}{0/5,1/3,2/4}{8}
+\sixpan{86}{-20}{(3)--(0)--(2)--(1)--(4)--(5)}{0/1,2/4,3/5}{9}
+\sixpan{102}{-20}{(3)--(0)--(2)--(1)--(4)--(5)}{0/1,2/5,3/4}{10}
+\sixpan{118}{-20}{(3)--(0)--(2)--(1)--(4)--(5)}{0/4,1/3,2/5}{11}
+\end{tikzpicture}
+\caption{The points $(0,0),(12,0),(6,12),(5,1),(8,5),(3,5)$ form a double circle with $n=3$. They have $11$ matchings, numbered $1$ to $11$. In each of the four groups one plane spanning path (thin) is disjoint compatible to all matchings of the group, so these matchings are pairwise adjacent. The groups overlap in the matchings $3$, $5$ and $8$, so $\DCG_S(\PP)$ is connected.}\label{fig:six}
+\end{figure}
+
+Double circles have as many interior points as hull points. Many hull points, compared with the number of interior points, make the path graph fall apart.
+
+\begin{mainthm}\label{thm:D}
+\textup{(a)} Let $S$ have $h$ hull points and $i$ interior points, $h+i$ even, and $h\ge\max(12,3i+9)$. Then $S$ has a matching $M$ such that every spanning path of $S$, crossing itself or not, shares an edge with $M$ or crosses an edge of $M$. So $M$ is an isolated vertex of $\DCG_S(\PP)$.
+
+\textup{(b)} Let $B$ be a convex body in the plane whose boundary contains a $C^2$ arc of positive curvature, and let $S$ consist of $N$ independent uniformly distributed random points of $B$, $N$ even. As $N\to\infty$, the probability that $\DCG_S(\PP)$ has an isolated vertex tends to $1$.
+\end{mainthm}
+
+For caterpillars we treat two classes. A \emph{wheel set} is a set with exactly one interior point. \emph{Generalized double circles} arise from a convex polygon by replacing sides by flat chains of points that bend inwards; the definition is in Section~\ref{sec:cat}. They include the sets in convex position, the double circles and the double chains.
+
+\begin{mainthm}\label{thm:E}
+Let $S$ be a wheel set with $2n\ge6$ points or a generalized double circle with $2n\ge10$ points. Then $\DCG_S(\CC)$ is connected, and so are $\DCG_S(\C)$ and $\DCG_S(\T)$.
+\end{mainthm}
+
+By Theorem~\ref{thm:D}, $\DCG_S(\PP)$ has an isolated vertex for every wheel set with at least $14$ points. So one leg per spine vertex makes a difference. Proposition~\ref{prop:types} gives the exact picture for all sets of $6$ and $8$ points.
+
+\subsection{Earlier work}
+
+The graph in which two matchings are adjacent if they are compatible, disjoint or not, is connected; see Hernando, Hurtado and Noy \cite{HHN02} for convex position and Houle, Hurtado, Noy and Rivera-Campo \cite{HHNR05} for general sets. Aichholzer et al.\ \cite{CGM09} proved that its diameter is at most $2\lceil\log_2n\rceil$, and Razen \cite{Raz08,Raz09} that it can be of order $\log n/\log\log n$. The corresponding lower bound for compatible spanning trees is due to Buchin, Razen, Uno and Wagner \cite{BRUW09}. Theorem~\ref{thm:B}(a) adapts the divide-and-conquer argument of \cite[Section~3]{CGM09}. For Theorem~\ref{thm:B}(b), a simplified version of Razen's construction gives the same order of growth when the intermediate graphs may be any plane graphs without isolated vertices.
+
+If two matchings are adjacent only when they are disjoint compatible, the graph is disconnected for $2n\ge6$ points in convex position; see Aichholzer, Asinowski and Miltzow \cite{AAM15} and \cite[Section~1]{AOPPTV22}. Ishaque, Souvaine and T\'oth \cite{IST13} proved that for even $n$ every matching has a disjoint compatible one. Benediktovich \cite{Ben16} showed that every matching has a disjoint compatible plane spanning tree. Theorem~\ref{thm:A} concerns common trees for two matchings; its convex case for $2n\ge10$ is \cite[Theorem~3]{AOPPTV22}. For compatible matchings, the criterion of Corollary~\ref{cor:zigzag}(a) extends the ear obstruction of \cite[Lemma~4]{AOPPTV22} to general sets; that lemma also covers matchings that cross each other.
+
+For paths, two results lie on either side of the question. Hoffmann and T\'oth \cite{HT03} proved that for any disjoint segments, not all on a line, there is a simple polygon through all their endpoints that crosses none of them; it may contain some of the segments. \v{C}ern\'y, Dvo\v{r}\'ak, Jel\'inek and K\'ara \cite{CDJK07} proved that a complete geometric graph minus a matching has a plane spanning path; it may cross the removed edges. By Theorem~\ref{thm:D}, both properties cannot always be had together. This theorem extends the semiear obstruction of \cite[Proposition~14]{AOPPTV22} beyond convex position; the case $h\ge12$, $i=0$ is noted there. For double circles, two flip graphs are known to be connected: that of matchings, by \cite[Theorem~2]{BMPT25} for all sets whose interior points are in convex position, and that of plane spanning paths \cite[Theorem~4]{AKMOPV23}. Neither of them is $\DCG_S(\PP)$.
+
+For caterpillars in convex position, connectivity is \cite[Theorems~11 and~13]{AOPPTV22}. Wheel sets carry their name from \cite{RW17}, generalized double circles from \cite{AKMOPV23}. To our knowledge, Theorems~\ref{thm:A} to~\ref{thm:E} are new beyond the cases named here.
+
+\subsection{Ideas of the proofs}
+
+\emph{Trees.} Let $M$ and $M'$ be compatible and take a triangulation that contains both. If it stays connected without the edges of $M\cup M'$, it contains a common tree. If not, the removed edges that separate a component form a zigzag of triangles, and a parity argument shows that it runs from a side of $\conv S$ in $M$ to one in $M'$ or once around a cycle. Theorem~\ref{thm:A} follows by an induction in which zigzags are avoided. For the diameter one clears a halving line of matching edges in a bounded number of steps and then works on both sides at the same time.
+
+\emph{Paths.} In a double circle, two segments cross exactly when their ends alternate in the cyclic order $p_0q_0p_1q_1\dots$ and neither is a side of $\conv S$. So everything is combinatorics of a cyclic word. A matching cuts it into regions that form a tree, and a closed walk around the word with a detour into each region gives the paths. For the bound $6$ a matching is changed in many places at once. This is the longest proof of the paper; Section~\ref{sec:six} begins with a description of its three steps.
+
+\emph{Caterpillars.} A greedy walk around a cyclic order of the points jumps over a matching edge and hangs the skipped point on as a leg.
+
+\emph{What is computed.} All proofs are by hand except for the following finite parts: Theorem~\ref{thm:A} for $6$, $8$ and $10$ points in convex position, Theorem~\ref{thm:C} for $3\le n\le8$ as far as the exact diameter is concerned, the bound $6$ there for $n=5$, Theorem~\ref{thm:E} for $10$ points in convex position, and Proposition~\ref{prop:types}. They are described in Section~\ref{sec:comp}.
+
+\section{Zigzags}\label{sec:zigzag}
+
+In Sections~\ref{sec:zigzag} to~\ref{sec:diam}, $M\sim M'$ means that some plane spanning tree is disjoint compatible to the matchings $M$ and $M'$; the case $M=M'$ is allowed. A \emph{hull edge} is a side of $\conv S$. It crosses no segment between points of $S$. A \emph{triangulation} of $S$ is a maximal plane geometric graph on $S$. It contains all hull edges, its bounded faces are triangles that contain no further point of $S$, and every plane geometric graph on $S$ is contained in one.
+
+Let $M$ and $M'$ be compatible matchings. The edges that lie in exactly one of them form the symmetric difference $M\triangle M'$. It is a union of vertex-disjoint cycles, which we call the \emph{exchange cycles} of $M$ and $M'$. Their edges lie alternately in $M$ and $M'$, and each of them is a simple polygon with at least four vertices. If one exchanges the edges of $M$ on some of these cycles for those of $M'$, the result is again a matching, compatible with $M$ and $M'$.
+
+\begin{definition}
+Let $M,M'$ be compatible and let $D$ be a triangulation that contains $M\cup M'$. A \emph{zigzag} of $M$ and $M'$ in $D$ is a sequence $e_1,\dots,e_k$, $k\ge2$, of distinct edges of $M\triangle M'$ such that $e_i$ and $e_{i+1}$ are two sides of a bounded face $t_i$ of $D$ for $1\le i<k$, the faces $t_i$ are distinct, and one of the following holds.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{Open zigzag}: $e_1$ and $e_k$ are hull edges, and $e_2,\dots,e_{k-1}$ are not.
+\item \emph{Closed zigzag}: no $e_i$ is a hull edge, and $e_k$ and $e_1$ are two sides of a further bounded face $t_k$.
+\end{itemize}
+\end{definition}
+
+\begin{lemma}\label{lem:zigzag}
+Let $M,M'$ be compatible and let $D$ be a triangulation that contains $M\cup M'$.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[\textup{(a)}] The edges of a zigzag are consecutive edges of one exchange cycle.
+\item[\textup{(b)}] An open zigzag has an even number of edges. So one of its two hull edges lies in $M$ and the other in $M'$.
+\item[\textup{(c)}] A closed zigzag is a whole exchange cycle, and it has at least six edges.
+\item[\textup{(d)}] If $D$ minus the edges of $M\cup M'$ is disconnected, $D$ contains a zigzag.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) Two sides of a triangle share a point, so $e_i$ and $e_{i+1}$ lie in different matchings and are neighbours on an exchange cycle. A closed zigzag has $k\ge3$, since two different faces do not have two common sides. As $e_{i-1}\ne e_{i+1}$, these are the two neighbours of $e_i$. So the sequence runs along one exchange cycle $Z$; if it is closed, it is all of $Z$.
+
+(b) Let $e_i=v_{i-1}v_i$, so that $t_i=v_{i-1}v_iv_{i+1}$. No edge of $Z$ enters a face, so $t_i$ lies inside or outside the polygon $Z$. The faces $t_i$ and $t_{i+1}$ are the two faces at $e_{i+1}$, so one of them is inside and the other outside. The only bounded face at a hull edge on $Z$ is inside $Z$. So $t_1$ and $t_{k-1}$ are inside, $k-1$ is odd, and $e_1,e_k$ lie in different matchings.
+
+(c) The number of edges of $Z$ is even and at least $4$. If it is $4$, all four triangles on the four vertices of $Z$ are faces. But two of them overlap: two halves of a convex quadrilateral for different diagonals, or a triangle and one that is contained in it.
+
+(d) Let $\Lambda$ be the vertex set of a component of $D$ minus $M\cup M'$, and let $K$ be the set of edges of $D$ between $\Lambda$ and $S\setminus\Lambda$. It is not empty, as $D$ is connected, and it is contained in $M\cup M'$. A bounded face has no or two sides in $K$. Two sides in $K$ share a point, so they lie in different matchings and neither lies in both, because an edge in $M\cap M'$ is the only edge of $M\cup M'$ at its ends. Every edge of $D$ is a side of a bounded face, so $K\subseteq M\triangle M'$. From an edge of $K$ pass to the other side in $K$ of a face at this edge. A hull edge lies on one bounded face and every other edge on two, and in the latter case the two edges of $K$ reached are different: otherwise both faces would be the triangle spanned by the same two edges, although they lie on different sides of one of them. So these passages decompose $K$ into cyclic sequences without hull edges and into sequences whose two ends, and only these, are hull edges. Each of them is a zigzag.
+\end{proof}
+
+Figure~\ref{fig:zigzag} shows both kinds.
+
+\begin{corollary}\label{cor:zigzag}
+Let $M,M'$ be compatible matchings of $S$, $|S|\ge4$.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[\textup{(a)}] If some triangulation that contains $M\cup M'$ has no zigzag of $M$ and $M'$, then $M\sim M'$. In particular $M\sim M$. Conversely, if $M\sim M'$, a triangulation that contains $M\cup M'$ and a common tree has no zigzag.
+\item[\textup{(b)}] If every exchange cycle contains a hull edge and all hull edges on it lie in the same matching, then $M\sim M'$.
+\end{itemize}
+\end{corollary}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:zigzag}(d) the triangulation minus $M\cup M'$ is connected, and any spanning tree of it is disjoint compatible to both. If $M=M'$, there is no exchange cycle and so no zigzag. The converse holds because the edges of a zigzag separate $S$ into two non-empty parts, while the common tree contains none of them. (b) By Lemma~\ref{lem:zigzag}(b) and~(c) no triangulation has a zigzag.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.044cm,y=0.044cm]
+\coordinate (0) at (23,57);\coordinate (1) at (0,16);\coordinate (2) at (67,39);\coordinate (3) at (89,6);\coordinate (4) at (63,60);\coordinate (5) at (100,40);\coordinate (6) at (63,13);\coordinate (7) at (31,0);
+\fill[black!12] (0)--(4)--(5)--(3)--(2)--cycle;
+\foreach \a/\b in {0/1,0/2,0/7,2/3,2/6,3/7,4/5,6/7}{\draw[hl] (\a)--(\b);}
+\foreach \a/\b in {0/6,1/7,2/4,3/5}{\draw[mA] (\a)--(\b);}\foreach \a/\b in {0/4,1/7,2/5,3/6}{\draw[mB] (\a)--(\b);}
+\foreach \i in {0,...,7}{\node[pt] at (\i){};}
+\node[above,font=\small] at (43,58.5) {$e_1$};\node[left,font=\small] at (66,50) {$e_2$};\node[above,font=\small] at (84,39) {$e_3$};\node[right,font=\small] at (95,23) {$e_4$};
+\begin{scope}[shift={(135,0)},x=0.24cm,y=0.21cm]
+\coordinate (0) at (0,0);\coordinate (1) at (12,0);\coordinate (2) at (6,12);\coordinate (3) at (5,1);\coordinate (4) at (8,5);\coordinate (5) at (3,5);
+\fill[black!12] (0)--(1)--(2)--cycle;\fill[white] (3)--(4)--(5)--cycle;
+\foreach \a/\b in {0/1,1/2,2/0,3/4,4/5,5/3}{\draw[hl] (\a)--(\b);}
+\foreach \a/\b in {0/3,1/4,2/5}{\draw[mA] (\a)--(\b);}\foreach \a/\b in {3/1,4/2,5/0}{\draw[mB] (\a)--(\b);}
+\foreach \i in {0,...,5}{\node[pt] at (\i){};}
+\end{scope}
+\end{tikzpicture}
+\caption{Zigzags in triangulations that contain two compatible matchings (thick, solid and dashed); the faces of the zigzag are shaded. Left: an open zigzag $e_1,\dots,e_4$; the edge at the lower left belongs to both matchings. Right: a closed zigzag with six edges, on the points of Figure~\ref{fig:six}.}\label{fig:zigzag}
+\end{figure}
+
+It is not enough that the segments allowed for a common tree connect the points.
+
+\begin{example}\label{ex:allowed}
+Let $2n\ge6$, let $v_0,v_1,v_2,v_3$ be consecutive hull points of $S$ with no point of $S$ inside the quadrilateral $v_0v_1v_2v_3$, and let $N$ be a matching of the other points. The matchings
+\[ M=N\cup\{v_0v_1,v_2v_3\}\quad\text{and}\quad M'=N\cup\{v_1v_2,v_0v_3\} \]
+have no common disjoint compatible plane spanning tree, although the \emph{allowed} segments, those that lie in neither matching and cross no edge of $M\cup M'$, connect $S$. To see this, note that every segment from $v_1$ or $v_2$ to a point outside the quadrilateral crosses $v_0v_3$. So the only allowed segment at $v_1$ is $v_1v_3$, the only one at $v_2$ is $v_0v_2$, and these two cross. On the other hand, $N\cup\{v_0v_3\}$ is a matching of $S\setminus\{v_1,v_2\}$, and by Corollary~\ref{cor:zigzag}(a) this set has a spanning tree disjoint compatible to it, whose edges are allowed. The points $v_1$ and $v_2$ are joined to it by $v_1v_3$ and $v_0v_2$.
+\end{example}
+
+\section{Common trees: connectivity}\label{sec:conn}
+
+In this section we prove Theorem~\ref{thm:A}. Our tool for finding compatible matchings is the following lemma.
+
+\begin{lemma}[{\cite[Lemma~6]{CGM09}}]\label{lem:cut}
+Let $M$ be a matching and let $t$ be a line that contains no point of $S$ and crosses an even number of edges of $M$. Let $S_1$ and $S_2$ be the sets of points of $S$ on the two sides of $t$. Then there are matchings $M_1$ of $S_1$ and $M_2$ of $S_2$ such that $M$ and $M_1\cup M_2$ are compatible.
+\end{lemma}
+
+The number of edges of $M$ that $t$ crosses has the parity of $|S_1|$. (Lemma~5 of \cite{CGM09} is the version for one side.) For a hull edge $e$ let $\KK(e)$ be the set of the matchings that contain $e$. It is not empty, since a hull edge crosses nothing and every even set of points has a matching.
+
+\begin{lemma}\label{lem:nohull}
+Let $M$ be a matching without hull edges and let $e$ be a hull edge. Then $M\sim M''$ for some $M''\in\KK(e)$.
+\end{lemma}
+
+\begin{proof}
+Let $e=pq$ and let $t$ be a line parallel to $e$ that separates $p$ and $q$ from the other points. By Lemma~\ref{lem:cut} some matching $M'$ that contains $pq$ is compatible with $M$. Let $Z$ be the exchange cycle of $M$ and $M'$ through $pq$, and let $M''$ arise from $M$ by the exchange along $Z$. Then $Z$ is the only exchange cycle of $M$ and $M''$, it contains the hull edge $e$, and all its hull edges lie in $M''$. By Corollary~\ref{cor:zigzag}(b), $M\sim M''$.
+\end{proof}
+
+\begin{lemma}[Islands]\label{lem:islands}
+Let $Y_1,\dots,Y_r$ be disjoint subsets of $S$, each with an even number of at least four points, such that $\conv Y_i\cap S=Y_i$ and the sets $\conv Y_i$ are pairwise disjoint. Let $N$ be a matching of the remaining points such that no edge of $N$ meets any $\conv Y_i$. If $M_i\sim M_i'$ are matchings of $Y_i$ for $1\le i\le r$, then $N\cup M_1\cup\dots\cup M_r\sim N\cup M_1'\cup\dots\cup M_r'$.
+\end{lemma}
+
+\begin{proof}
+Let $T_i$ be a common tree of $M_i$ and $M_i'$ on $Y_i$, and let $D$ be a triangulation of $S$ that contains $N$ and the sides of all $\conv Y_i$. An edge of $D$ without both ends in $Y_i$ does not meet the interior of $\conv Y_i$, since it would cross a side of $\conv Y_i$. Let $G$ be the union of the trees $T_i$ and of all edges of $D$ that are not in $N$ and do not have both ends in one $Y_i$. Then $G$ is plane and disjoint compatible to both matchings. Suppose that $G$ is not connected, and let $\Lambda$ be the vertex set of a component. Each $Y_i$ lies in $\Lambda$ or in its complement. So all edges of $D$ between $\Lambda$ and its complement are in $N$. There is one, and a bounded face at it has a second one, which shares a point with the first. This is impossible, since $N$ is a matching. So $G$ contains a spanning tree of $S$.
+\end{proof}
+
+With one island $S\setminus\{p,q\}$ and $N=\{pq\}$, where $pq$ is a hull edge, the lemma lifts a path of $\DCG_{S\setminus\{p,q\}}(\T)$ to a path in $\KK(pq)$.
+
+\begin{lemma}[Rotation]\label{lem:rotation}
+Let $R$ be a convex polygon with an even number $k\ge4$ of vertices, all in $S$, and no other point of $S$ in it. Let $M$ and $M'$ be compatible matchings for which the boundary of $R$ is the only exchange cycle. If at least two sides of $R$ are not hull edges of $S$, then $M\sim M'$.
+\end{lemma}
+
+\begin{proof}
+There are two vertices $u,w$ of $R$ that are not neighbours and each lie on a side that is no hull edge: if the two given sides share a vertex, take their other ends; if they are $ab$ and $cd$ with $a,b,c,d$ in cyclic order, take $a$ and $c$. Let $a_1,\dots,a_s$ and $b_1,\dots,b_t$ be the vertices strictly between $u$ and $w$ on the two sides, both numbered from $u$. The diagonals $a_1b_j$ and $a_ib_t$ of $R$ do not cross each other, and every vertex other than $u$ and $w$ is on one of them. Let $D$ be a triangulation that contains them and $M\cup M'$. The faces of a zigzag are triangles on three consecutive vertices of $R$, so they lie in $R$. Two consecutive faces of a zigzag lie on different sides of their common edge, which is here a side of $R$. So a zigzag has only one face and two edges. Both are hull edges, and they share a vertex $v$. Then no diagonal of $R$ in $D$ ends in $v$, so $v\in\{u,w\}$. But $u$ and $w$ lie on sides that are not hull edges. So there is no zigzag, and Corollary~\ref{cor:zigzag}(a) applies.
+\end{proof}
+
+\begin{lemma}\label{lem:Ke}
+Let $S$ be not in convex position, $|S|\ge6$, let $e=pq$ be a hull edge and $O=S\setminus\{p,q\}$.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[\textup{(a)}] If $O$ is in convex position, $\KK(e)$ lies in one component of $\DCG_S(\T)$.
+\item[\textup{(b)}] If $|O|=4$ and $O$ is not in convex position, $\KK(e)$ lies in one component of $\DCG_S(\T)$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) $S$ has an interior point $x$. It is in $O$, and neither the two sides of $\conv O$ at $x$ nor the diagonals of $\conv O$ are hull edges of $S$. Let $N$ be a matching of $O$. Its edges that are diagonals of $\conv O$ cut $\conv O$ into convex \emph{regions}. Let $R$ be a region and $v$ a vertex of $R$. If the edge of $N$ at $v$ is a diagonal, it is a side of $R$. If it is a side of $\conv O$, then $R$ is the only region at $v$, and the edge is again a side of $R$. So the sides of $R$ lie alternately in $N$ and not in $N$, and those not in $N$ are sides of $\conv O$. So $R$ has an even number of at least four vertices, and exchanging the two kinds of sides turns $N$ into another matching $N'$ of $O$.
+
+Now let $x$ be a vertex of $R$. The two sides of $R$ at $x$ are not hull edges of $S$, so Lemma~\ref{lem:rotation} gives $N\cup\{e\}\sim N'\cup\{e\}$. If $N$ has a diagonal, some side of $R$ is one, and $N'$ has fewer diagonals than $N$. So we reach a matching without diagonals. It is one of the two that consist of sides of $\conv O$, and these two differ by the exchange in $R=\conv O$. So all of $\KK(e)$ is in one component.
+
+(b) Let $O=\{a,b,c,d\}$ with $d$ inside the triangle $abc$. The matchings of $O$ are $\{ad,bc\}$, $\{bd,ac\}$ and $\{cd,ab\}$. By symmetry it suffices to show $M\sim M'$ for $M=\{ad,bc,pq\}$ and $M'=\{bd,ac,pq\}$. These are compatible, with the exchange cycle $adbc$. By Lemma~\ref{lem:zigzag}(c) there is no closed zigzag. As $d$ is an interior point, the only edges of the cycle that can be hull edges are $bc$ and $ca$. If they are not both hull edges, there is no open zigzag, and we are done. If they are, an open zigzag runs from $bc$ to $ca$, either through the face $abc$, which is impossible as this triangle contains $d$, or through $bd$ and $da$, and then $adb$ is a face. In this case $c$ is a hull point with the hull neighbours $a$ and $b$, so $\conv S$ lies in the angle $acb$, and the hull point $p$ lies beyond the line $ab$ as seen from $c$. So the segment $dp$ crosses the segment $ab$, and near $d$ it runs inside the angle $adb$. It crosses no edge of $M\cup M'$, since $ad$ and $bd$ end in $d$ and the other edges are hull edges. A triangulation that contains $M\cup M'$ and $dp$ does not have the face $adb$, so it has no zigzag.
+\end{proof}
+
+\begin{lemma}\label{lem:link}
+Let $|S|\ge6$ and let $S$ have at least five hull points or be not in convex position. If each $\KK(e)$ lies in one component of $\DCG_S(\T)$, then all $\KK(e)$ lie in the same component.
+\end{lemma}
+
+\begin{proof}
+Let $h$ be the number of hull points.
+
+\emph{$h\ge5$.} If $e$ and $f$ are disjoint hull edges, $\KK(e)\cap\KK(f)$ is not empty, since the remaining points have a matching. Two hull edges $v_0v_1$ and $v_1v_2$ with a common end are both disjoint from $v_3v_4$.
+
+\emph{$h=3$.} Let $p$ be a hull point and let $y_1,\dots,y_{2n-1}$ be the other points in the order in which a turning ray from $p$ meets them, so that $y_1$ and $y_{2n-1}$ are the other two hull points. Let $M$ consist of $y_1y_2$, $py_3$ and a matching of $y_4,\dots,y_{2n-1}$. The line $py_3$ separates $y_1$ and $y_2$ from $y_4,\dots,y_{2n-1}$, so $M$ is plane. As $2n-1\ge5$, each edge of $M$ has at most one hull point as an end, so $M$ has no hull edge. By Lemma~\ref{lem:nohull}, $M$ is adjacent to a member of every $\KK(e)$.
+
+\emph{$h=4$.} Let $p,q,r,t$ be the hull points in cyclic order, $N$ a matching of the set of the $2n-4\ge2$ interior points, $M=\{pq,rt\}\cup N$ and $M'=\{qr,tp\}\cup N$. The only exchange cycle is the boundary of $\conv S$. For a hull point $v$ let $T_v$ be the triangle formed by $v$ and its two hull neighbours. The triangles $T_q$ and $T_t$ cover $\conv S$, so at most one of them contains no interior point; the same holds for $T_r$ and $T_p$. So there are two neighbouring hull points $u,w$ such that $T_v$ contains an interior point for both hull points $v\ne u,w$. Let $z$ be an interior point with the smallest distance from the line $uw$. The segments $uz$ and $wz$ meet the closed half-plane beyond the parallel to $uw$ through $z$ only in $z$. So they cross no edge of $N$. Let $D$ be a triangulation that contains $M\cup M'$, $uz$ and $wz$. By Lemma~\ref{lem:zigzag}, a zigzag would consist of two hull edges, and some $T_v$ would be a face. This is impossible for $v\ne u,w$, because $T_v$ contains a point, and for $v\in\{u,w\}$, because the edge $vz$ of $D$ enters $T_v$ at $v$. So $M\sim M'$. As $M$ lies in $\KK(pq)$ and $\KK(rt)$ and $M'$ in $\KK(qr)$ and $\KK(tp)$, the lemma follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+\emph{$S$ not in convex position.} We use induction on $n\ge3$. Let $e=pq$ be a hull edge and $O=S\setminus\{p,q\}$. If $O$ is in convex position or $|O|=4$, then $\KK(e)$ lies in one component by Lemma~\ref{lem:Ke}. Otherwise $|O|\ge6$, $\DCG_O(\T)$ is connected by induction, and Lemma~\ref{lem:islands} lifts its paths to $\KK(e)$. By Lemma~\ref{lem:link} all $\KK(e)$ lie in one component. A matching in no $\KK(e)$ has no hull edge and is adjacent to a member of some $\KK(e)$ by Lemma~\ref{lem:nohull}.
+
+\emph{$S$ in convex position.} For $2n=6$ and $2n=8$ the graph is disconnected and for $2n=10$ it is connected; this is a computation (Section~\ref{sec:comp}). Let $2n\ge12$ and assume that the statement holds for $2n-2$ points. For a hull edge $pq$, $S\setminus\{p,q\}$ is in convex position and has at least $10$ points, so Lemma~\ref{lem:islands} shows that $\KK(pq)$ lies in one component. By Lemma~\ref{lem:link} all these sets lie in one component. Every matching of $S$ contains a hull edge, namely an edge with the smallest number of points on one side.
+\end{proof}
+
+\section{Common trees: the diameter}\label{sec:diam}
+
+\subsection{The upper bound}
+
+\begin{lemma}\label{lem:two}
+Let $M,M'$ be compatible and let every hull edge in $M$ also be in $M'$. Then the distance of $M$ and $M'$ in $\DCG_S(\T)$ is at most $2$.
+\end{lemma}
+
+\begin{proof}
+Let $D$ be a triangulation that contains $M\cup M'$. An open zigzag would have a hull edge in $M\setminus M'$, so all zigzags of $M$ and $M'$ in $D$ are closed. If there is none, $M\sim M'$. Otherwise each of them is a whole exchange cycle $v_0v_1\dots v_{k-1}$, $k\ge6$, without hull edges, and we number it, with indices modulo $k$, such that $v_0v_1,v_2v_3,\dots$ are in $M$ and $v_1v_2,v_3v_4,\dots$ in $M'$. The two faces of $D$ at $v_iv_{i+1}$ are $v_{i-1}v_iv_{i+1}$ and $v_iv_{i+1}v_{i+2}$. Let $M^*$ arise from $M$ by replacing $v_0v_1,v_2v_3$ by $v_0v_2,v_1v_3$ in every closed zigzag. Then $M^*$ is a matching contained in $D$.
+
+\emph{$M\sim M^*$.} The exchange cycles are the $4$-cycles $v_0v_1v_3v_2$. So there is no closed zigzag in $D$, and no open one, since the edges $v_0v_1$ and $v_2v_3$ of $M$ are not hull edges.
+
+\emph{$M^*\sim M'$.} Suppose that $D$ has a zigzag $E$ of $M^*$ and $M'$. It runs along one exchange cycle. This is not an exchange cycle of $M$ and $M'$, since $E$ would be a zigzag of $M$ and $M'$ and the cycle would have been changed. So it is a cycle $v_0v_2v_1v_3v_4\dots v_{k-1}$ that arises from a closed zigzag. The two faces of $D$ at $v_{-1}v_0$ are $v_{-2}v_{-1}v_0$ and $v_{-1}v_0v_1$, and $v_2$ is neither $v_{-2}$ nor $v_1$, as $k\ge6$. So $v_{-1}v_0$ and $v_0v_2$ do not follow each other in $E$, and by the symmetry $v_i\mapsto v_{3-i}$ neither do $v_1v_3$ and $v_3v_4$. So $E$ is open. Its two hull edges can only be $v_0v_2$ and $v_1v_3$, and $E$ consists of $v_0v_2,v_2v_1,v_1v_3$. These are three edges, against Lemma~\ref{lem:zigzag}(b).
+\end{proof}
+
+\begin{lemma}\label{lem:clear}
+Let $t$ be a line that contains no point of $S$ and has a positive even number of points of $S$ on each side, and let $M$ contain no hull edge that $t$ crosses. Then $M$ has distance at most $2$ from a matching without edges that cross $t$.
+\end{lemma}
+
+\begin{proof}
+Let $M_0$ be the set of the hull edges in $M$. Apply Lemma~\ref{lem:cut} to $M\setminus M_0$ on its set of end points. The result together with $M_0$ is a matching that is compatible with $M$, contains $M_0$ and has no edge that crosses $t$. Now use Lemma~\ref{lem:two}.
+\end{proof}
+
+\begin{lemma}\label{lem:avoid}
+Let $f_1\ne f_2$ be hull edges of $S$ and let $Y\subseteq S$ have an even number $m\ge6$ of points. Then $Y$ has a matching that contains neither $f_1$ nor $f_2$.
+\end{lemma}
+
+\begin{proof}
+A hull edge of $S$ with both ends in $Y$ is a hull edge of $Y$, and a hull edge of $Y$ crosses no segment between points of $Y$. If both ends of $f_1$ are in $Y$, let $a$ be an end of $f_1$ that is not on $f_2$ and $b$ the other end, and match $a$ with its hull neighbour $z\ne b$ in $Y$; so $az\ne f_1,f_2$. If both ends $c,d$ of $f_2$ are among the remaining points, of which there are at least four, match $c$ with its hull neighbour other than $d$ in the set of these points. Then match the points that are left in any way.
+\end{proof}
+
+Let $d^*$ be the largest diameter of $\DCG_Y(\T)$ over all sets $Y$ of $10$, $12$, $14$, $16$ or $18$ points, no three on a line. It is finite, since these graphs are connected by Theorem~\ref{thm:A} and each of them depends only on which segments cross.
+
+\begin{lemma}\label{lem:twohull}
+Let $|S|\ge10$ and let $f_1\ne f_2$ be hull edges of $S$. Every matching $M$ of $S$ has distance at most $d^*+4$ from a matching that contains neither $f_1$ nor $f_2$.
+\end{lemma}
+
+\begin{proof}
+We call $Y\subseteq S$ an \emph{island} of a matching if $|Y|$ is even and at least $4$, $\conv Y\cap S=Y$, and the matching consists of a matching of $Y$ and of edges that do not meet $\conv Y$. By Lemma~\ref{lem:islands} the matching of an island can be changed along paths of $\DCG_Y(\T)$ while the rest is kept. Note that a hull point of $S$ outside $Y$ is not in $\conv Y$, and that a hull edge of $S$ with both ends outside $Y$ does not meet $\conv Y$.
+
+Let $M$ contain $f_1=ab$; otherwise exchange the names, or nothing is to be done. Let $M_0$ be the set of the hull edges of $S$ in $M$ other than $f_1$ and $f_2$, and let $S'$ be the set of the points on no edge of $M_0$.
+
+\emph{Case 1: $|S'|\le18$.} If $|S'|\ge10$, let $Y=S'$. Otherwise let $Y$ consist of $S'$ and the ends of so many edges of $M_0$ that $|Y|=10$. Then $Y$ is an island of $M$. In at most $d^*$ steps we reach a matching of $Y$ as in Lemma~\ref{lem:avoid}.
+
+\emph{Case 2: $|S'|\ge20$.} Let $x$ be a point of the line $ab$ outside $\conv S$. If $f_2=cd$ is disjoint from $f_1$ and $c,d\in S'$, let $x$ be the common point of the lines $ab$ and $cd$, possibly at infinity; it is outside $\conv S$, since these lines meet $\conv S$ only in $f_1$ and $f_2$. We turn a line about $x$ from the line $ab$ over $\conv S'$ and stop at a line $s$ with exactly $10$ points of $S'$ on the side of $a,b$, these two included; if it meets two points at the same time, we move it slightly. Let $Y_1$ be the set of these $10$ points and $S_2=S'\setminus Y_1$, so $|S_2|\ge10$. If $f_2\in M$, then $f_2$ is disjoint from $f_1$ and its ends are in $S'$, so $c,d\in S_2$.
+
+We apply Lemma~\ref{lem:cut} with the line $s$ to the edges of $M$ with ends in $S'$ other than $f_1$ and $f_2$. Together with $M_0$, $f_1$ and, if it is in $M$, $f_2$, the result is a matching $M_1$ that is compatible with $M$ and contains all hull edges in $M$. By Lemma~\ref{lem:two} its distance from $M$ is at most $2$. The set $Y_1$ is an island of $M_1$.
+
+If $f_2=cd\in M_1$ and $c,d\notin Y_1$, then $c,d\in S_2$, and we make a second island. Let $N$ be the set of the hull edges of $S$ in $M_1$ with both ends in $S_2$, other than $f_2$, and let $S_2'$ be the set of the points of $S_2$ on no edge of $N$. If $|S_2'|\ge12$, let $s_2$ be a parallel to $cd$, turned slightly if necessary, with exactly $10$ points of $S_2'$ on the side of $c,d$, these included, and let $Y_2$ be the set of these $10$ points. Lemma~\ref{lem:cut} with the line $s_2$, applied to the edges of $M_1$ with ends in $S_2'$ other than $f_2$, and Lemma~\ref{lem:two} lead in at most $2$ steps to a matching of which $Y_1$ and $Y_2$ are islands. If $|S_2'|\le10$, let $Y_2$ consist of $S_2'$ and the ends of so many edges of $N$ that $|Y_2|=10$; then $Y_1$ and $Y_2$ are islands of $M_1$.
+
+In at most $d^*$ further steps we replace the matchings of $Y_1$ and, if it was needed, of $Y_2$ at the same time by matchings as in Lemma~\ref{lem:avoid}. This removes $f_1$ and $f_2$, and it does not bring them back, as every new edge has both ends in one island. The total number of steps is at most $d^*+4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}(a)]
+Let $\delta(n)$ be the largest diameter of $\DCG_S(\T)$ over all sets $S$ of $2n$ points. We show $\delta(n)\le(2d^*+12)\lceil\log_2n\rceil+d^*$ for $n\ge5$. For $5\le n\le9$ we have $\delta(n)\le d^*$. Let $n\ge10$ and let $t$ be a line with $2\lceil n/2\rceil$ points of $S$ on one side and $2\lfloor n/2\rfloor$ on the other; both numbers are at least $10$. By Lemma~\ref{lem:twohull}, applied to the two hull edges that $t$ crosses, and Lemma~\ref{lem:clear}, every matching has distance at most $d^*+6$ from one without edges that cross $t$. Two matchings of the latter kind are joined by moving on both sides of $t$ at the same time; the shorter path is prolonged by repetition, and every step is an adjacency by Lemma~\ref{lem:islands} with two islands. So
+\[ \delta(n)\le2(d^*+6)+\max\bigl(\delta(\lceil n/2\rceil),\delta(\lfloor n/2\rfloor)\bigr). \]
+After at most $\lceil\log_2n\rceil$ halvings the number of points on each side is at most $18$ and at least $10$.
+\end{proof}
+
+\subsection{The lower bound}
+
+Let $\GG(S)$ be the graph whose vertices are all plane geometric graphs on $S$ without isolated vertices, where two of them are adjacent if they are compatible. Let $\HH$ be a family of such graphs. A path of $k$ steps between two matchings in $\DCG_S(\HH)$ gives a walk of $2k$ steps in $\GG(S)$, through a common member of $\HH$ in every step. So
+\begin{equation}\label{eq:half}
+\dist_{\DCG_S(\HH)}(M,M')\ge\tfrac12\dist_{\GG(S)}(M,M').
+\end{equation}
+We construct matchings $H$, with almost horizontal edges, and $V$, with almost vertical edges, that are far apart in $\GG(S)$. The construction is a simplified form of the one of Razen \cite{Raz08,Raz09}.
+
+\paragraph{Construction.} Let $d\ge1$ and $a_1,\dots,a_d\ge2$ be integers, $k_0=2$ and $k_i=a_ik_{i-1}$. The \emph{level-$i$ intervals} are the $k_i$ closed intervals of length $1/k_i$ into which $[0,1]$ is divided; their ends are the \emph{level-$i$ gridlines}. So every level-$(i-1)$ interval consists of $a_i$ level-$i$ intervals. Fix $0<\varepsilon<1/(8k_d)$. A point lies in the \emph{column} of a gridline $g$ if its $x$-coordinate lies in $(g-\varepsilon,g+\varepsilon)$. For an interval $J=[g,g']$ let $J^*=[g+\varepsilon,g'-\varepsilon]$. A \emph{band} is a horizontal strip.
+
+A copy of $\Sigma_0$ in a band consists of two points of the band, one in the column of $0$ and one in the column of $1$; the segment between them is a \emph{long edge}. For $i\ge1$, a copy of $\Sigma_i$ in a band $\Pi$ consists of $a_i$ copies of $\Sigma_{i-1}$ in disjoint sub-bands $\Pi_1,\dots,\Pi_{a_i}$ of $\Pi$, numbered upwards, and of the following \emph{candidates}: for every level-$(i-1)$ interval $I=[g,g']$ and every $l$ with $1\le l\le a_i-1$ one point $p(I,l)$ in the column of $g+l/k_i$. For fixed $l$ these $k_{i-1}$ candidates lie in a common band between $\Pi_l$ and $\Pi_{l+1}$. By induction, all points of a copy of $\Sigma_i$ lie in columns of level-$i$ gridlines.
+
+The set $S$ consists of one copy of $\Sigma_d$ in a band $\Pi$; for every level-$d$ interval $J$ a point $b_J$ below $\Pi$ and a point $t_J$ above $\Pi$, both with $x$-coordinate within $\varepsilon$ of the midpoint of $J$; and above $\Pi$ one more point in the column of every level-$d$ gridline whose column contains an odd number of points of $\Sigma_d$. All conditions are strict inequalities, so we may assume that no three points lie on a line and that all $x$-coordinates are different. See Figure~\ref{fig:lower}.
+
+The matching $V$ consists of the edges $b_Jt_J$ and, in every column, of the edges between consecutive points in the order of height, paired from below. The matching $H$ consists of all long edges, of the edges that pair consecutive candidates in each of the bands of candidates, and of the edges that pair consecutive points below $\Pi$ and consecutive points above $\Pi$, all in the order of the $x$-coordinates. All these numbers of points are even, because $k_{i}$ is even and $\Sigma_d$ has an even number of points. The edges of $V$ in different columns have disjoint $x$-ranges and those in one column disjoint ranges of height, and similarly for $H$. So $H$ and $V$ are plane.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=13.4cm,y=0.31cm]
+\foreach \g in {0,...,12}{\draw[hl,gray!45] ({\g/12},-1.6)--({\g/12},12.6);}
+\foreach \m in {1,3,...,23}{\draw[mB,line width=0.8pt] ({\m/24},-1.2)--({\m/24},11.2);}
+\foreach \c in {0,1}{\foreach \a/\b in {0/2,4/6,8/10}{\draw[mB] (\c,\a)--(\c,\b);}}
+\foreach \c/\a/\b in {2/1/7,8/1/7,4/3/9,10/3/9}{\draw[mB] ({\c/12},\a)--({\c/12},\b);}
+\foreach \c in {1,3,...,11}{\draw[mB] ({\c/12},5)--({\c/12},12.2);}
+\foreach \r in {0,2,4,6,8,10}{\draw[mA] (0,\r)--(1,\r);}
+\foreach \r/\a/\b in {1/2/8,7/2/8,3/4/10,9/4/10,5/1/3,5/5/7,5/9/11}{\draw[mA] ({\a/12},\r)--({\b/12},\r);}
+\foreach \m in {1,5,...,21}{\draw[mA] ({\m/24},-1.2)--({(\m+2)/24},-1.2);}
+\foreach \m in {1,9,17}{\draw[mA] ({\m/24},11.2)--({(\m+1)/24},12.2) ({(\m+2)/24},11.2)--({(\m+4)/24},11.2) ({(\m+5)/24},12.2)--({(\m+6)/24},11.2);}
+\foreach \r in {0,2,4,6,8,10}{\node[pt] at (0,\r){};\node[pt] at (1,\r){};}
+\foreach \c/\a/\b in {2/1/7,8/1/7,4/3/9,10/3/9}{\node[pt] at ({\c/12},\a){};\node[pt] at ({\c/12},\b){};}
+\foreach \c in {1,3,...,11}{\node[pt] at ({\c/12},5){};\node[pt] at ({\c/12},12.2){};}
+\foreach \m in {1,3,...,23}{\node[pt] at ({\m/24},-1.2){};\node[pt] at ({\m/24},11.2){};}
+\draw[|-|,line width=0.4pt] (1.02,0)--(1.02,4);\draw[|-|,line width=0.4pt] (1.02,6)--(1.02,10);
+\node[right,font=\small] at (1.02,2) {$\Sigma_1$};\node[right,font=\small] at (1.02,8) {$\Sigma_1$};
+\end{tikzpicture}
+\caption{The set $S$ for $d=2$ and $(a_1,a_2)=(3,2)$, with $56$ points, and the matchings $H$ (solid) and $V$ (dashed). The points are drawn on the $13$ gridlines of level $2$ or midway between two of them, and on common heights, that is, before the small perturbation. The six points between the two copies of $\Sigma_1$ are the candidates of level $2$.}\label{fig:lower}
+\end{figure}
+
+\paragraph{Blocked intervals.} Consider a copy of $\Sigma_i$ in $S$ and its band. No other point of $S$ lies in this band. A level-$i$ interval $J$ is \emph{blocked} in this copy by a plane geometric graph $G$ on $S$ if $G$ has an edge whose $x$-range contains $J^*$ and whose part over $J^*$ lies in the band of the copy.
+
+\begin{lemma}\label{lem:blocked}
+Let $i\ge1$, consider a copy of $\Sigma_i$ in $S$, and let $\Sigma^1,\dots,\Sigma^a$ with $a=a_i$ be its copies of $\Sigma_{i-1}$, numbered upwards. Let $G$ and $G'$ be compatible plane geometric graphs on $S$, $G'$ without isolated vertices. If $n_c$ level-$(i-1)$ intervals are blocked in $\Sigma^c$ by $G$, then at least $n_1+\dots+n_a-k_{i-1}$ level-$i$ intervals are blocked in the copy of $\Sigma_i$ by $G'$.
+\end{lemma}
+
+\begin{proof}
+Let $I=[g,g']$ be a level-$(i-1)$ interval, $J_1,\dots,J_a$ its level-$i$ intervals from left to right, and $r$ the number of indices $c$ such that $I$ is blocked in $\Sigma^c$ by $G$. We show that at least $r-1$ of the intervals $J_1,\dots,J_a$ are blocked in the copy of $\Sigma_i$ by $G'$. Summation over all $I$ gives the lemma.
+
+Let $r\ge2$, let $c_1<\dots<c_r$ be the indices, and let $f_s$ be an edge of $G$ that blocks $I$ in $\Sigma^{c_s}$. Over $I^*$ the edges $f_1,\dots,f_r$ lie in disjoint bands, in this order upwards. For $1\le s\le r-1$ let $R_s$ be the open region over $I^*$ between $f_s$ and $f_{s+1}$. A point of $S$ in $R_s$ belongs to the copy of $\Sigma_i$ and lies in the column of a level-$i$ gridline strictly inside $I$, so it is a candidate $p(I,l)$. The candidate $p(I,l)$ lies between $\Sigma^l$ and $\Sigma^{l+1}$, so it is in $R_s$ if and only if $c_s\le l<c_{s+1}$. Moreover, no end of $f_s$ or $f_{s+1}$ lies over $I^*$, since such a point would be a candidate in the band of a copy $\Sigma^c$.
+
+Let $m_s=c_{s+1}-1$ and $w_s=p(I,m_s)$. This is the rightmost point of $S$ in $R_s$, and $m_1<\dots<m_{r-1}\le a-1$. The graph $G'$ has an edge $f$ at $w_s$. It does not cross $f_s$ and $f_{s+1}$, so it can leave $R_s$ only through the left or the right side. If the other end of $f$ is to the right of $w_s$, it is not in $R_s$, so $f$ leaves $R_s$ on the right and blocks all $J_m$ with $m>m_s$. We say that $s$ \emph{goes right}. If the other end is to the left, it lies in a column further left or $f$ leaves $R_s$ on the left. In both cases $f$ blocks $J_{m_s}$, the interval directly to the left of the column of $w_s$.
+
+Let $s_0$ be the smallest $s$ that goes right, and $s_0=r$ if there is none. Then the $s_0-1$ intervals $J_{m_s}$ with $s<s_0$ are blocked. If $s_0<r$, all $J_m$ with $m>m_{s_0}$ are blocked as well, among them the $r-s_0$ intervals $J_{m_{s_0+1}},\dots,J_{m_{r-1}}$ and $J_a$. Together these are at least $r-1$ intervals.
+\end{proof}
+
+\begin{theorem}\label{thm:razen}
+If $1/a_1+\dots+1/a_d<1$, the distance of $H$ and $V$ in $\GG(S)$ is at least $d+2$.
+\end{theorem}
+
+\begin{proof}
+Let $H=G_0,G_1,\dots,G_d$ be a walk in $\GG(S)$, repetitions allowed. We claim that in every copy of $\Sigma_i$ in $S$ at least $k_i(1-1/a_1-\dots-1/a_i)$ level-$i$ intervals are blocked by $G_i$. For $i=0$ the long edge blocks both level-$0$ intervals. If the claim holds for $i-1$, Lemma~\ref{lem:blocked} gives at least
+\[ a_ik_{i-1}\Bigl(1-\frac1{a_1}-\dots-\frac1{a_{i-1}}\Bigr)-k_{i-1}=k_i\Bigl(1-\frac1{a_1}-\dots-\frac1{a_i}\Bigr) \]
+blocked intervals for $i$. For $i=d$ this number is positive, so some level-$d$ interval $J$ is blocked by an edge of $G_d$ whose part over $J^*$ lies in $\Pi$. The edge $b_Jt_J$ of $V$ has its $x$-range in $J^*$, $b_J$ is below $\Pi$ and $t_J$ above. So the two edges cross, and $G_d$ is not compatible with $V$. If the distance of $H$ and $V$ were at most $d+1$, there would be a walk $H=G_0,\dots,G_d,G_{d+1}=V$, with $H$ repeated at the start if necessary, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}(b)]
+Let $a_1=\dots=a_d=a=d+1$. Then $\sum1/a_i=d/(d+1)<1$ and $k_i=2a^i$. The number $s_i$ of points of $\Sigma_i$ satisfies $s_0=2$ and $s_i=as_{i-1}+(a-1)k_{i-1}$, so $s_d=2a^d+2d(a-1)a^{d-1}\le(2d+2)a^d$. Hence $|S|\le s_d+2k_d+k_d+1\le(2d+8)a^d+1$, and as $|S|$ is even, $|S|\le(2d+8)(d+1)^d$. If $2n$ is larger than $|S|$, we add $2n-|S|$ points close to a horizontal line far above all others, paired consecutively in both $H$ and $V$. They are outside all bands, and the proof of Theorem~\ref{thm:razen} does not change. Now \eqref{eq:half} gives the first statement.
+
+For given $n$ let $d$ be the largest integer with $(2d+8)(d+1)^d\le2n$. Then $\ln(2n)<\ln\bigl((2d+10)(d+2)^{d+1}\bigr)=(1+o(1))\,d\ln d$, so $d\ge(1-o(1))\ln n/\ln\ln n$.
+\end{proof}
+
+Matchings are vertices of $\GG(S)$. So $H$ and $V$ have distance at least $d+2$ in the graph in which two matchings are adjacent if they are compatible. This gives again Razen's lower bound \cite[Theorem~4.4]{Raz09} for the diameter of that graph.
+
+\section{Double circles: the path graph is connected}\label{sec:dc}
+
+In this section and in Section~\ref{sec:six}, $S$ is a double circle on $2n$ points, $n\ge3$, with hull points $p_j$ and interior points $q_j$ as in the introduction, and $M\sim M'$ means that some plane spanning path is disjoint compatible to $M$ and $M'$; the case $M=M'$ is allowed.
+
+\subsection{Crossings and regions}
+
+Let $W$ be the cyclic word $p_0q_0p_1q_1\dots p_{n-1}q_{n-1}$. A \emph{side} is a pair of neighbours in $W$, that is, $p_jq_j$ or $q_jp_{j+1}$. The hull edges are the pairs $p_jp_{j+1}$. Two pairs of points with four different ends \emph{interleave} if the ends alternate in $W$. A pair $ab$ \emph{cuts off} each of the two sets of points that lie strictly between $a$ and $b$ in $W$; for example, $q_{i-1}q_i$ cuts off $p_i$.
+
+\begin{lemma}\label{lem:cross}
+Two segments between points of $S$ without a common end cross if and only if neither is a hull edge and their ends interleave in $W$. In particular, sides and hull edges cross no segment.
+\end{lemma}
+
+\begin{proof}
+By definition $S$ is a generalized double circle in the sense of Definition~\ref{def:gdc} with $Q_j=\{q_j\}$ for all $j$, and $W$ is the cyclic order used there. The inner segments of Section~\ref{sec:cat} are here the sides and the hull edges, and two inner segments in the same $K_j$ have a common end, since $K_j$ has only three points. So Lemma~\ref{lem:gdccross}, whose proof uses only that definition, says that two segments without a common end cross if and only if their ends interleave and neither is a side or a hull edge. The ends of a side are neighbours in $W$, so a side interleaves with no segment.
+\end{proof}
+
+The rest of the argument uses $S$ only through this lemma. For a matching $M$ let $G_M$ be the graph of all segments between points of $S$ that are not in $M$ and cross no edge of $M$. So $M\sim M'$ if and only if $G_M\cap G_{M'}$ contains a plane spanning path.
+
+\begin{lemma}\label{lem:structure}
+Every edge of $M$ that is not a hull edge joins some $p_i$ to some $q_j$, or it joins $q_j$ to $q_k$ where exactly one of $p_jp_{j+1}$, $p_kp_{k+1}$ is in $M$. If $p_ap_{a+1}\in M$, the partner of $q_a$ is some $q_k$ with $p_kp_{k+1}\notin M$.
+\end{lemma}
+
+\begin{proof}
+Let $ab\in M$ be no hull edge. An edge of $M$ between the two open arcs of $W$ between $a$ and $b$ interleaves with $ab$. So it is a hull edge $p_jp_{j+1}$ with $q_j\in\{a,b\}$, and only these hull edges are candidates. If $a$ and $b$ are both hull points, both arcs have an odd number of points, so there is such an edge, but no candidate. If one is a hull point and the other is not, the arcs have even size and there is at most one candidate, so there is no such edge. If $a=q_j$ and $b=q_k$, the arcs have odd size, so exactly one of the two candidates is in $M$. If $p_ap_{a+1}\in M$, the points $p_a$ and $p_{a+1}$ lie in different arcs of the edge at $q_a$. So this edge is of the last kind.
+\end{proof}
+
+\paragraph{Letters.} If $p_ap_{a+1}\in M$, we contract $p_a,q_a,p_{a+1}$ to one \emph{fat} letter $(p_aq_ap_{a+1})$, which counts as a $p$-letter; its partner is the partner of $q_a$. All other points are letters themselves, $p$-letters or $q$-letters. This gives a cyclic word $W^*$ in which $p$-letters and $q$-letters alternate, and by Lemma~\ref{lem:structure} $M$ becomes a perfect matching $M^*$ of the letters in which every edge joins a $p$-letter to a $q$-letter and no two edges interleave. The partners of the fat letters are different $q$-letters, so there are at most $n/2$ fat letters, and $W^*$ has $g\ge n/2>1$ $p$-letters $P_0,\dots,P_{g-1}$ and $g$ $q$-letters. When we work in $W^*$ we number them $P_0q_0P_1q_1\dots P_{g-1}q_{g-1}$, with indices modulo $g$.
+
+\paragraph{Chords and regions.} An edge of $M^*$ is \emph{short} if its ends are neighbours in $W^*$ and its $p$-letter is not fat. The short edges are the sides in $M$. All other edges of $M^*$ are \emph{chords}; a chord has a \emph{$q$-end} and a \emph{$p$-end}. A letter is \emph{free} if it is not an end of a chord. We draw $W^*$ as the corners of a convex $2g$-gon. The chords cut it into \emph{regions}, and a chord that joins neighbouring corners cuts off a region that consists of its two ends only. The regions are the nodes and the chords the edges of a tree. In the cyclic sequence of the letters of a region the two ends of each of its chords are neighbours. A free letter lies in exactly one region, together with its partner. Let $X(R)$ be the set of the free $q$-letters in the region $R$.
+
+The \emph{points} of a region $R$ are its letters, where a fat $p$-end $(p_aq_ap_{a+1})$ of a chord of $R$ stands for the one of $p_a$ and $p_{a+1}$ that is on the side of $R$. So if $Q$ is the $q$-end of a chord with this $p$-end, the points of all regions on one side of the chord lie in the arc of $W$ from $Q$ to $p_a$ and those of all regions on the other side in the arc from $p_{a+1}$ to $Q$. By Lemma~\ref{lem:cross} we have the following.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(V1)] A segment between two points of a region crosses no edge of $M$.
+\item[(V2)] A segment between two points of a region does not cross a segment between two points of another region.
+\item[(V3)] If $v_1,\dots,v_r$ are points of one region in cyclic order, the path $v_1v_2\dots v_r$ does not cross itself.
+\end{itemize}
+
+\subsection{A closed walk}
+
+We choose a root of the tree of regions: a region $R_0$ or a chord $c_0$. Every region other than $R_0$, or other than the two regions at $c_0$, gets the first chord on its way to the root as its \emph{own chord}. Every chord is the own chord of exactly one region, except $c_0$, which is the own chord of none.
+
+Let $q_j$ be the $q$-end of a chord of a region $R$. The corner $q_j$ of the $2g$-gon lies on the two sides $P_jq_j$ and $q_jP_{j+1}$, and exactly one of them bounds $R$; if the chord is itself one of these sides, this side is assigned to the region with two letters. If $q_jP_{j+1}$ bounds $R$, we say that $R$ \emph{follows} $q_j$, otherwise that it \emph{precedes} $q_j$. The two cases are mirror images of each other, where the mirror image reverses the cyclic order. If $X(R)\ne\emptyset$ and $R$ follows $q_j$, then $P_{j+1}$ is not the $p$-end of this chord.
+
+\begin{lemma}\label{lem:walk}
+There is a plane closed walk $C$ in $G_M$ that visits every point of $S$ exactly once, except the points of $X(R_0)$, if the root is a region $R_0$, or except the points of $X(R)\cup X(R')$ and the $q$-end of $c_0$, if the root is a chord $c_0$ between the regions $R$ and $R'$; these it does not visit. $C$ passes each fat letter as $p_aq_ap_{a+1}$, and every edge of $C$ is a side, a hull edge, or a segment between two points of one region that has an own chord.
+\end{lemma}
+
+\begin{proof}
+$C$ visits $P_0,P_1,\dots,P_{g-1},P_0$ in this order, a fat letter as $p_aq_ap_{a+1}$. \emph{Step $j$} is the part between $P_j$ and $P_{j+1}$. By default it is $P_jq_jP_{j+1}$ if $q_j$ is the end of a chord other than $c_0$, and the hull edge $P_jP_{j+1}$ otherwise. For every region $R$ with an own chord and $X(R)\ne\emptyset$ this is changed as follows. Let $Q=q_j$ be the $q$-end of the own chord; by reflection we may assume that $R$ follows $Q$. Let $x_1,\dots,x_m$ be the elements of $X(R)$ in cyclic order starting from $Q$.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(i)] If $P_{j+1}$ is an end of a chord, step $j$ becomes $P_j,Q,x_m,x_{m-1},\dots,x_1,P_{j+1}$.
+\item[(ii)] If $P_{j+1}$ is free, its partner is $q_{j+1}$, since $Q$ is an end of a chord; so $x_1=q_{j+1}$. Steps $j$ and $j+1$ together become $P_j,P_{j+1},Q,x_m,x_{m-1},\dots,x_1,P_{j+2}$.
+\end{itemize}
+Step $j$ is changed only for the region whose own chord ends in $q_j$ or for the region that contains the free letter $q_j$. So no step is changed twice, and $C$ visits the points as claimed.
+
+The edges are of the named kinds: $P_jQ$, $P_{j+1}Q$ and, in (ii), $x_1P_{j+2}$ are sides, and $Q,x_m,\dots,x_1$ and, in (i), $P_{j+1}$ are points of $R$ in cyclic order. If $P_{j+1}$ in (i) is fat, the walk enters it at its point on the side of $R$.
+
+No edge of $C$ is in $M$: The hull edges in $M$ lie inside fat letters, those in $C$ join different letters; for $g=2$ the steps $P_0P_1$ and $P_1P_0$ are different hull edges, as $n\ge3$. An edge of $M$ between two interior points has the middle point $q_a$ of a fat letter as an end, and $C$ passes $q_a$ only as $p_aq_ap_{a+1}$. The sides $p_aq_a$ and $q_ap_{a+1}$ of a fat letter are not in $M$, since $p_ap_{a+1}$ is. A side between the $q$-end of a chord and a neighbouring letter is not in $M$, since the chord is not short. The partner of $x_1$ is a free letter, in (ii) it is $P_{j+1}$; so $x_1P_{j+1}$ in (i) and $x_1P_{j+2}$ in (ii) are not in $M$.
+
+By Lemma~\ref{lem:cross} and (V1) the walk lies in $G_M$, and by (V2) and (V3) it is plane.
+\end{proof}
+
+Figure~\ref{fig:walk} shows an example. If the root is a region with only one chord, the walk can be opened into a spanning path.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.88]
+\foreach \i/\x/\y in {0/0/2.5,1/0.98/1.69,2/2.17/1.25,3/1.95/0,4/2.17/-1.25,5/0.98/-1.69,6/0/-2.5,7/-0.97/-1.69,8/-2.17/-1.25,9/-1.95/0,10/-2.17/1.25,11/-0.98/1.69}{\coordinate (a\i) at (\x,\y);}
+\draw[mA] (a0)--(a1) (a2)--(a3) (a4)--(a11) (a5)--(a6) (a7)--(a9) (a8)--(a10);
+\draw[tr] (a0)--(a11)--(a3)--(a1)--(a2)--(a4)--(a5)--(a7)--(a6)--(a8)--(a9)--(a10)--(a0);
+\foreach \i in {0,...,11}{\node[pt] at (a\i){};}
+\node[above,font=\small] at (a0) {$p_0$};\node[right,font=\small] at (a2) {$p_1$};\node[right,font=\small] at (a4) {$p_2$};\node[below,font=\small] at (a6) {$p_3$};\node[left,font=\small] at (a8) {$p_4$};\node[left,font=\small] at (a10) {$p_5$};
+\node[below left=-2pt,font=\small] at (a1) {$q_0$};\node[below,font=\small] at (a3) {$q_1$};\node[above,font=\small] at (a5) {$q_2$};\node[above right=-1pt,font=\small] at (a7) {$q_3$};\node[right,font=\small] at (a9) {$q_4$};\node[below left=-2pt,font=\small] at (a11) {$q_5$};
+\begin{scope}[shift={(7.2,0)}]
+\foreach \i/\a in {0/90,1/54,2/18,3/-18,4/-54,5/-90,6/-126,7/-162,8/162,9/126}{\coordinate (b\i) at (\a:2.2);}
+\fill[black!10] (b9)--(b0)--(b1)--(b2)--(b3)--(b4)--cycle;\fill[black!22] (b4)--(b5)--(b6)--(b7)--(b8)--(b9)--cycle;
+\draw[hl] (b0)--(b1)--(b2)--(b3)--(b4)--(b5)--(b6)--(b7)--(b8)--(b9)--cycle;
+\draw[mA] (b0)--(b1) (b2)--(b3) (b4)--(b9) (b5)--(b6) (b7)--(b8);
+\foreach \i in {0,2,4,6}{\node[pt] at (b\i){};}\foreach \i in {1,3,5,7,9}{\node[op] at (b\i){};}\node[circle,fill,inner sep=2.6pt] at (b8){};
+\foreach \i/\a/\l in {0/90/p_0,1/54/q_0,2/18/p_1,3/-18/q_1,4/-54/p_2,5/-90/q_2,6/-126/p_3,7/-162/q_3,9/126/q_5}{\node[font=\small] at (\a:2.5) {$\l$};}
+\node[left,font=\small] at (162:2.35) {$(p_4q_4p_5)$};
+\node[font=\small] at (1.0,0.55) {$R_1$};\node[font=\small] at (-0.95,-0.4) {$R_2$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: a double circle with $n=6$, a matching (thick) with the hull edge $p_4p_5$, and the closed walk of Lemma~\ref{lem:walk} (thin). Right: the word $W^*$ with the fat letter $(p_4q_4p_5)$. The chords are $p_2q_5$ and $q_3(p_4q_4p_5)$, and the regions are $R_1$, $R_2$ and the one with the two letters $q_3$ and $(p_4q_4p_5)$, which is the root. The region $R_1$ follows the $q$-end $q_5$ of its own chord, $R_2$ precedes the $q$-end $q_3$ of its own chord; both detours are of the form (ii).}\label{fig:walk}
+\end{figure}
+
+\begin{lemma}\label{lem:open}
+Let $R_0$ be a region with exactly one chord and $X(R_0)\ne\emptyset$, let $Q=q_j$ be the $q$-end of this chord, with the neighbours $p_j$ and $p_{j+1}$ in $W$, and let $R_0$ follow $Q$. Let $C$ be the walk of Lemma~\ref{lem:walk} with the root $R_0$ and $x_1,\dots,x_m$ the elements of $X(R_0)$ in cyclic order starting from $Q$. Delete the edge $Qp_{j+1}$ from $C$ if $C$ contains it, and $Qp_j$ otherwise, and continue from $Q$ by $x_1,x_2,\dots,x_m$. The result $\Gamma$ is a plane spanning path in $G_M$ that does not contain $Qp_{j+1}$.
+\end{lemma}
+
+\begin{proof}
+The chord at $Q$ is the own chord of the region $R'$ on its other side, which precedes $Q$. So $C$ passes $Q$ in one of three ways: by default between $p_j$ and $p_{j+1}$, by the mirror image of (i) between $p_{j+1}$ and a point of $X(R')$, or by the mirror image of (ii) between $p_j$ and a point of $X(R')$. In each case the deletion leaves a path with the end $Q$ that misses only $X(R_0)$. The new edges join $q$-letters, so they are not in $M$. They join points of $R_0$ in cyclic order, and $C$ has no edge between two points of $R_0$ other than sides and hull edges. So (V1) to (V3) show that $\Gamma$ is plane and lies in $G_M$.
+\end{proof}
+
+\subsection{Two flips}
+
+\begin{lemma}\label{lem:fliphull}
+Let $p_ap_{a+1}\in M$ and let $Q$ be the partner of $q_a$. Then $M'=M\setminus\{p_ap_{a+1},q_aQ\}\cup\{p_aq_a,Qp_{a+1}\}$ is a matching and $M\sim M'$.
+\end{lemma}
+
+\begin{proof}
+An edge of $M$ other than the two removed ones that interleaves with $Qp_{a+1}$ also interleaves with $Qq_a$, as $q_a$ and $p_{a+1}$ are neighbours in $W$; so it is a hull edge. Hence $M'$ is plane. Let $c_0$ be the chord with the ends $Q$ and $(p_aq_ap_{a+1})$, $R$ its region on the side of $p_a$ and $R'$ the one on the side of $p_{a+1}$. Let $C$ be the walk with the root $c_0$, and let $x_1,\dots,x_m$ and $y_1,\dots,y_l$ be the elements of $X(R)$ and of $X(R')$ in cyclic order starting from $Q$; $m=0$ and $l=0$ are allowed. We delete $p_aq_a$ from $C$ and continue the path that is left from its end $p_a$:
+\[ q_a,p_{a+1},\ \dots\ (C)\ \dots\ ,p_a,x_m,\dots,x_1,Q,y_1,\dots,y_l. \]
+This is a spanning path $\Gamma$. The new edges join points of $R$ in cyclic order or points of $R'$ in cyclic order, and $C$ has no edges of its own inside $R$ and $R'$. So $\Gamma$ is plane and crosses no edge of $M$. The new edges are not in $M$, since $x_m$ is matched to a free letter, $p_a$ to $p_{a+1}$, $Q$ to $q_a$, and the others join $q$-letters.
+
+$\Gamma$ does not contain $p_aq_a$, and it does not contain $Qp_{a+1}$, since the neighbours of $Q$ in $\Gamma$ are $x_1$ or $p_a$, and $y_1$ if $l>0$. The side $p_aq_a$ crosses nothing. Every edge of $\Gamma$ that is not a side or a hull edge joins two points of one region, so both ends are in the arc from $Q$ to $p_a$ or both in the arc from $p_{a+1}$ to $Q$. So it does not cross $Qp_{a+1}$. Hence $\Gamma$ lies in $G_{M'}$.
+\end{proof}
+
+\begin{lemma}\label{lem:flipleaf}
+Let $M$ contain no hull edge and let $R_0$ be a region with exactly one chord. Let $M'$ arise from $M$ by matching the letters of $R_0$ by sides in the other way. Then $M\sim M'$.
+\end{lemma}
+
+\begin{proof}
+There are no fat letters. Let $Q=q_j$ be the $q$-end of the chord. By reflection let $R_0$ follow $Q$. Then its letters are $q_j,p_{j+1},q_{j+1},\dots,p_{j+m},q_{j+m},p_{j+m+1}$ in the order of $W$, with the chord $q_jp_{j+m+1}$ and the short edges $p_iq_i$ for $j<i\le j+m$, where $m\ge1$ since the chord is not short. The new edges are the sides $q_ip_{i+1}$ for $j\le i\le j+m$. So $M'$ is a matching. The path $\Gamma$ of Lemma~\ref{lem:open} lies in $G_M$. The new edges cross nothing. $\Gamma$ does not contain $q_jp_{j+1}$, and for $j<i\le j+m$ the neighbours of $q_i\in X(R_0)$ in $\Gamma$ are $q$-letters. So $\Gamma$ lies in $G_{M'}$.
+\end{proof}
+
+Let $A=\{p_jq_j:0\le j<n\}$ and $B=\{q_jp_{j+1}:0\le j<n\}$ be the two matchings that consist of sides.
+
+\begin{theorem}\label{thm:dcconn}
+Let $S$ be a double circle on $2n$ points, $n\ge3$. Then $\DCG_S(\PP)$ is connected with diameter at most $2n-3$. In particular every matching of $S$ has a disjoint compatible plane spanning path. More precisely, every matching other than $A$ and $B$ has distance at most $n-2$ from one of $A$ and $B$ and at most $n-1$ from the other.
+\end{theorem}
+
+\begin{proof}
+Let $M\ne A,B$. Then $M$ has a chord: a fat letter is an end of a chord, and if there are neither hull edges nor chords, all edges are sides, and $p_jq_j\in M$ forces $p_{j+1}q_{j+1}\in M$. Let $t(M)$ be the number of the edges of $M$ that are not sides. The flip of Lemma~\ref{lem:fliphull} replaces two edges that are not sides by a side and one other edge, and the flip of Lemma~\ref{lem:flipleaf} replaces a chord and sides by sides. So each of them lowers $t$, and one of them is possible as long as the matching is not $A$ or $B$, since the tree of regions then has a leaf. So we reach $A$ or $B$.
+
+We count the steps. Let $b$ be the number of regions with two letters and $s=n-t(M)$ the number of sides in $M$. The tree of regions has at least two leaves. A leaf with more than two letters contains a short edge, and different leaves contain different ones. So $b+s\ge2$. In a region with two letters, the $p$-letter is fat, say $(p_aq_ap_{a+1})$, and the partner $Q$ of $q_a$ is $q_{a+1}$ or $q_{a-1}$. In the first case the flip of Lemma~\ref{lem:fliphull}, in the second its mirror image, gives two sides, so $t$ drops by $2$. These $b$ flips concern different edges and can be done one after the other. All further flips lower $t$ by at least $1$. So the number of steps is at most $b+(t(M)-2b)=n-s-b\le n-2$.
+
+Let $L$ be the last matching before $A$ or $B$ on this way. If $L$ has no hull edge, the last flip is the one of Lemma~\ref{lem:flipleaf}, so $L$ has one chord and two regions. The short edges in the region that follows the $q$-end of the chord are of the form $p_iq_i$, those in the other region of the form $q_ip_{i+1}$. So Lemma~\ref{lem:flipleaf} for the first region gives $B$ and for the second $A$. If $L$ has a hull edge $p_ap_{a+1}$, the last flip gives only sides, so by reflection $Q=q_{a+1}$. Then the mirror image of this flip gives a matching $L'\sim L$ in which $q_{a+1}p_a$ is the only edge that is not a side, as $n\ge3$. It has no hull edge, so it is adjacent to both $A$ and $B$. In all cases the second one of $A$ and $B$ is at most one step further away than the first.
+
+If $M$ and $M'$ are both different from $A$ and $B$, their distance is at most $(n-2)+(n-1)=2n-3$. The distance of $A$ or $B$ to a matching $M'\ne A,B$ is at most $n-1$. As there is a matching $M\ne A,B$, for example one with a hull edge, $L$ or $L'$ exists and is adjacent to both $A$ and $B$, so these have distance at most $2$.
+\end{proof}
+
+\section{Sets with an isolated matching}\label{sec:iso}
+
+In this section $S$ is again any set of $2n$ points, no three on a line, and $G_M$ is defined as before. If $G_M$ has no spanning path at all, $M$ is an isolated vertex of $\DCG_S(\PP)$. The following counting criterion detects this.
+
+\begin{lemma}\label{lem:cutcrit}
+Let $K_0,I_0,K_1,I_1,\dots,K_b,I_b$ be disjoint subsets of $S$ with $I_1,\dots,I_b$ not empty, such that in $G_M$ all neighbours of a point of $I_0$ lie in $K_0$ and all neighbours of a point of $I_j$ lie in $K_0\cup K_j$, $1\le j\le b$. If
+\[ 2|I_0|-2|K_0|+\sum_{j=1}^b(|I_j|-|K_j|+1)\ge3, \]
+then $G_M$ has no spanning path.
+\end{lemma}
+
+\begin{proof}
+Let $I$ be the union of all $I_j$. No two points of $I$ are adjacent in $G_M$. Suppose that $G_M$ has a spanning path. The degrees of the points of $I$ in it add up to at least $2|I|-2$, and no edge is counted twice. At most $2|K_0|$ of these edges have an end in $K_0$. The others join $I_j$ and $K_j$ for some $j\ge1$, and for fixed $j$ they form a forest on $I_j\cup K_j$, so there are at most $|I_j|+|K_j|-1$ of them. Hence $2|I|-2\le2|K_0|+\sum_{j\ge1}(|I_j|+|K_j|-1)$, which contradicts the assumption.
+\end{proof}
+
+A \emph{$2$-cap} of $S$ consists of two hull points $a,b$ and two points $x,y$ such that $x$ and $y$ are the only points of $S$ strictly on one side of the line $ab$. Two $2$-caps are \emph{disjoint} if they have no common point.
+
+\begin{lemma}\label{lem:caps}
+If $S$ has three pairwise disjoint $2$-caps, then $S$ has a matching $M$ such that $G_M$ has no spanning path.
+\end{lemma}
+
+\begin{proof}
+Let the caps be $a_j,b_j,x_j,y_j$ for $j=1,2,3$. Put $a_jb_j$ and $x_jy_j$ into $M$. Beyond the line $a_jb_j$ lie only $x_j$ and $y_j$, so the chords $a_jb_j$ do not cross, and the convex hulls of the caps are disjoint. The other points of $S$ lie strictly on the inner sides of the three lines $a_jb_j$, in the convex polygon that remains of $\conv S$ when the caps are cut off. Their number is even, and we pair them in the order of a generic direction, the first with the second and so on. So $M$ is plane. A segment from $x_j$ to a point other than $a_j,b_j,y_j$ crosses the line $a_jb_j$ inside $\conv S$, that is, on the segment $a_jb_j$. So the neighbours of $x_j$ and $y_j$ in $G_M$ are among $a_j$ and $b_j$. Lemma~\ref{lem:cutcrit} applies with $I_j=\{x_j,y_j\}$, $K_j=\{a_j,b_j\}$ and $I_0=K_0=\emptyset$, as the sum is $3$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.74]
+\foreach \i/\x/\y in {0/0/2.4,1/1.12/2.13,2/1.98/1.36,3/2.38/0.29,4/2.24/-0.85,5/1.59/-1.8,6/0.57/-2.33,7/-0.57/-2.33,8/-1.59/-1.8,9/-2.24/-0.85,10/-2.38/0.29,11/-1.98/1.36,12/-1.12/2.13,13/-0.5/2.03}{\coordinate (c\i) at (\x,\y);}
+\foreach \a/\b/\c/\d in {0/1/2/3,4/5/6/7,8/9/10/11}{\fill[black!12] (c\a)--(c\b)--(c\c)--(c\d)--cycle;}
+\draw[hl] (c0)--(c1)--(c2)--(c3)--(c4)--(c5)--(c6)--(c7)--(c8)--(c9)--(c10)--(c11)--(c12)--cycle;
+\draw[mA] (c0)--(c3) (c1)--(c2) (c4)--(c7) (c5)--(c6) (c8)--(c11) (c9)--(c10) (c12)--(c13);
+\foreach \i in {0,...,13}{\node[pt] at (c\i){};}
+\foreach \i/\p in {0/above,1/above right,2/right,3/right,4/right,5/below right,6/below,7/below,8/below left,9/left,10/left,11/left,12/above left}{\node[\p,font=\scriptsize] at (c\i){$v_{\i}$};}
+\end{tikzpicture}
+\caption{A set with $h=13$ hull points and $i=1$ interior point. The interior point lies in the quadrilaterals $R_{10},R_{11},R_{12}$ of the proof of Theorem~\ref{thm:D}(a). The three $2$-caps at $v_0v_3$, $v_4v_7$ and $v_8v_{11}$ are pairwise disjoint, and no spanning path is disjoint compatible to the matching.}\label{fig:caps}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}(a)]
+Let $v_0,\dots,v_{h-1}$ be the hull points in cyclic order, with indices modulo $h$, and let $R_a$ be the convex hull of $v_a,v_{a+1},v_{a+2},v_{a+3}$. If $R_a$ contains no interior point, then $v_a,v_{a+3}$ and $v_{a+1},v_{a+2}$ form a $2$-cap, and two such caps are disjoint if their indices have cyclic distance at least $4$. By Lemma~\ref{lem:caps} it is enough to find three such caps. If $i=0$, take $a=0,4,8$.
+
+Let $i\ge1$. If the cyclic distance of $a$ and $b$ is at least $3$, the interiors of $R_a$ and $R_b$ are disjoint, and no interior point lies on the boundary of one of them. So the indices $a$ for which $R_a$ contains a given interior point have pairwise distance at most $2$, and as $h\ge12$, they lie in a set of three consecutive indices. We choose one such set for every interior point and number the hull points so that one of these sets is $\{h-3,h-2,h-1\}$. At least $h-3i\ge9$ indices are in none of the sets. Let $f_1<\dots<f_9$ be the smallest nine of them. Then $f_5-f_1\ge4$ and $f_9-f_5\ge4$, and $f_1+h-f_9\ge4$, as $f_9\le h-4$. So the indices $f_1,f_5,f_9$ give three pairwise disjoint $2$-caps.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}(b)]
+Fix a closed arc in the relative interior of the given one, $m\ge3$ and $m$ points $z_1,\dots,z_m$ on it. Near $z_k$ we use coordinates $x$ along the tangent in units of order $N^{-1/3}$ and $y$ along the inner normal in units of order $N^{-2/3}$, chosen so that $B$ converges locally to $\{y\ge x^2\}$; this is the usual local scaling at a boundary point, see \cite{CSY13,CY14}. Let $\Theta_k$ be the part of $B$ near $z_k$ with $y\le16$. Around each of the four points $(x,x^2+\eta)$ with $x=-3,-1,1,3$ and a small $\eta>0$ we choose a small cell inside $\Theta_k$, such that for any choice of points $u_1,u_2,u_3,u_4$ in the four cells each of the lines $u_1u_2$, $u_2u_3$, $u_3u_4$, $u_1u_4$ cuts off from $B$ a cap that is contained in $\Theta_k$, the first three caps contain no further $u_i$, and the last one contains $u_2$ and $u_3$. This is possible for large $N$, since it holds for the limit region with $\eta=0$ and is an open condition. Let $E_k$ be the event that each of the four cells contains exactly one point of $S$ and $\Theta_k$ contains no other point of $S$. If $E_k$ occurs, these four points $u_1,\dots,u_4$ are consecutive hull points, and $u_1,u_4$ with $u_2,u_3$ form a $2$-cap.
+
+The areas of the cells and of the $\Theta_k$ are of order $1/N$, and for large $N$ the $\Theta_k$ are disjoint. So the numbers of points of $S$ in all these sets converge jointly to independent Poisson variables with positive means. Hence the $E_k$ become independent, and their probabilities have positive limits, which are bounded below by some $p>0$ that does not depend on $m$, because the curvature is bounded and bounded away from $0$ on the closed arc. So the lower limit of the probability that at least three of the $E_k$ occur is at least the probability that a binomial variable with parameters $m$ and $p$ is at least $3$. This tends to $1$ as $m\to\infty$. If three of the $E_k$ occur, Lemma~\ref{lem:caps} applies.
+\end{proof}
+
+\section{Caterpillars}\label{sec:cat}
+
+In this section $M\sim M'$ means that some plane spanning one-legged caterpillar is disjoint compatible to $M$ and $M'$. A segment is \emph{allowed} if it is not in $M\cup M'$ and crosses no edge of $M\cup M'$. The caterpillars come from the following walk, which is used in \cite[Lemma~9]{AOPPTV22} for convex position.
+
+\begin{lemma}\label{lem:skip}
+Let $s_0,\dots,s_t$, $t\ge1$, be distinct points and let $F$ be a set of pairwise disjoint pairs of the form $\{s_i,s_{i+1}\}$ with $\{s_{t-1},s_t\}\notin F$. Start at $s_0$. From $s_i$, $i<t$, go to $s_{i+1}$ over the edge $s_is_{i+1}$ if $\{s_i,s_{i+1}\}\notin F$; otherwise go to $s_{i+2}$ over the edge $s_is_{i+2}$, a \emph{skip}, and add the leg $s_{i+1}s_{i+2}$. The result is a one-legged caterpillar on $s_0,\dots,s_t$ with a spine from $s_0$ to $s_t$, in which $s_0$ has no leg. Its edges are pairs $\{s_i,s_{i+1}\}\notin F$ and skips.
+\end{lemma}
+
+\begin{proof}
+In the second case $i+2\le t$, since $\{s_{t-1},s_t\}\notin F$, and $\{s_{i+1},s_{i+2}\}\notin F$, since the pairs in $F$ are disjoint. A point gets a leg only when it is reached by a skip, so at most one.
+\end{proof}
+
+\subsection{Wheel sets}
+
+Let $S$ be a wheel set with the interior point $x$ and $2n\ge6$ points, so the number $h=2n-1$ of hull points is odd and at least $5$. Let $M$ be a matching, $xy\in M$ and $N=M\setminus\{xy\}$. Let $y=w_0,w_1,\dots,w_{h-1}$ be the hull points in cyclic order, in one of the two directions, let $r_1=w_1$ and let $r_2$ be the partner of $r_1$ in $M$.
+
+\begin{lemma}\label{lem:wheelmove}
+Let $M'=M\setminus\{xy,r_1r_2\}\cup\{yr_1,xr_2\}$. Then $M'$ is a matching and $M\sim M'$.
+\end{lemma}
+
+\begin{proof}
+Let $N'=N\setminus\{r_1r_2\}=M\cap M'$. An edge of $N'$ joins two hull points other than $y,r_1,r_2$ and crosses none of $xy$, $yr_1$ and $r_1r_2$. So $x,y,r_1,r_2$ lie on the same side of it, and it crosses neither $xr_1$ nor $xr_2$. As $yr_1$ is a hull edge, $M\cup M'$ is plane, and $xr_1$ is allowed.
+
+\emph{The walk.} We apply Lemma~\ref{lem:skip} to sequences $s_0,\dots,s_t$ of consecutive hull points, where $F$ is the set of the hull edges in $N'$. A skip $s_is_{i+2}$ cuts off only $s_{i+1}$ from the other hull points, and the partner of $s_{i+1}$ in $M$ and $M'$ is $s_i$. So the skip is allowed and crosses no other edge of the walk, unless $x$ lies in the triangle $s_is_{i+1}s_{i+2}$. These triangles have disjoint interiors, so this happens at most once. Then we go from $s_i$ to $s_{i+2}$ \emph{via $x$}, that is, over $s_ix$, $xs_{i+1}$ and the hull edge $s_{i+1}s_{i+2}$. Every segment that meets the interior of the triangle ends in $s_{i+1}$ or $x$. The points $s_i$ and $s_{i+1}$ are matched to each other in $M$ and $M'$, and the only edges of the walk at $s_{i+1}$ are $xs_{i+1}$ and the hull edge $s_{i+1}s_{i+2}$. So $s_ix$ and $xs_{i+1}$ are allowed and cross no edge of the walk. In this way we always get a plane one-legged caterpillar in which $s_0$ and $x$ have no leg.
+
+\emph{Case A: $r_1r_2$ is not a hull edge.} We take the sequence $w_1,w_2,\dots,w_{h-1},w_0$. The last pair is not in $F$, and all hull edges used are allowed. If the walk does not go via $x$, we add the leg $xr_1$ at $r_1=s_0$. No skip cuts off $r_1$, so this leg crosses nothing.
+
+\emph{Case B: $r_1r_2$ is a hull edge.} Then $r_2=w_2$. We take the sequence $w_0,w_{h-1},w_{h-2},\dots,w_2$. The last pair is not in $F$, since $w_2=r_2$ is on no edge of $N'$, and all hull edges used are allowed, since they do not end in $r_1$. Only $r_1$ and, if the walk does not go via $x$, the point $x$ are missing. No skip separates $x$ and $r_1$. If the walk goes via $x$, we add the leg $xr_1$ at $x$. Otherwise we add the edges $w_{h-1}x$ and $xr_1$. Then the spine starts with $x,w_{h-1}$, the point $y$ is a leg at $w_{h-1}$, and $r_1$ is a leg at $x$. The point $w_{h-1}$ has no other leg, since it is reached from $w_0$ over a hull edge. An edge of $N'$ crosses neither $xy$ nor $yw_{h-1}$, so it does not cross $xw_{h-1}$, and no skip cuts off $w_{h-1}$. So $xw_{h-1}$ is allowed and crosses no edge of the caterpillar.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E} for wheel sets]
+Let $d(M)$ be the number of the edges of $N$ that are not hull edges. The change of Lemma~\ref{lem:wheelmove} makes $r_2$ the partner of $x$. If $r_1r_2$ is not a hull edge, $d$ drops by one. If it is one, $d$ stays the same, and the partner of $x$ moves from $w_0$ to $w_2$. We repeat the change in the same direction. If $d$ does not drop in $(h-1)/2$ changes, they remove the edges $w_1w_2,w_3w_4,\dots,w_{h-2}w_{h-1}$ in this order. So these are the edges of $N$, and $d(M)=0$. Hence $M$ lies in one component with a matching for which $d=0$. Such a matching consists of $xy$ for a hull point $y$ and of every second hull edge of the path of hull edges that is left when $y$ is removed. The change takes the matching for $w_0$ to the one for $w_2$. As $h$ is odd, all these matchings lie in one component.
+\end{proof}
+
+\subsection{Generalized double circles}
+
+\begin{definition}\label{def:gdc}
+$S$ is a \emph{generalized double circle} if its hull points are $p_0,\dots,p_{h-1}$, $h\ge3$, in cyclic order and its interior points are divided into sets $Q_0,\dots,Q_{h-1}$, some of which may be empty, such that for every $j$ with $Q_j\ne\emptyset$ the set $K_j=\{p_j,p_{j+1}\}\cup Q_j$ is in convex position with the side $p_jp_{j+1}$, and for every other side $uv$ of $\conv K_j$ all points of $S\setminus K_j$ lie strictly on the side of the line $uv$ that does not contain $K_j\setminus\{u,v\}$. For $Q_j=\emptyset$ let $K_j=\{p_j,p_{j+1}\}$.
+\end{definition}
+
+Sets in convex position have all $Q_j$ empty, double circles have $|Q_j|=1$ for all $j$, and a double chain has $h=4$ and two opposite sets $Q_j$ empty.
+
+\begin{remark}
+This is the class introduced under this name in \cite[Section~4]{AKMOPV23}. There the last condition is required for the lines through any two points of $K_j$: all points of $S\setminus K_j$ lie strictly on the side that contains neither $p_j$ nor $p_{j+1}$. This contains our condition. Conversely, let our condition hold, let $x_0=p_j,x_1,\dots,x_m=p_{j+1}$ be the points of $K_j$ along the chain, let $z\in S\setminus K_j$ and $l\ge i+2$. Then $z$ is strictly outside of the sides $x_ix_{i+1},\dots,x_{l-1}x_l$ of the convex polygon $x_ix_{i+1}\dots x_l$. It is not outside of all sides, since a ray from $z$ through a point inside the polygon leaves it through a side, and $z$ is on the inner side of this one. So $z$ is strictly on the inner side of $x_ix_l$, and $p_j$ and $p_{j+1}$ are not.
+\end{remark}
+
+Let $W$ be the cyclic order $p_0,Q_0,p_1,Q_1,\dots$ of $S$, where $Q_j$ is ordered along the boundary of $\conv K_j$ from $p_j$ to $p_{j+1}$. A \emph{side of $W$} is a pair of neighbours in $W$, and two segments interleave if their ends are distinct and alternate in $W$. A segment is \emph{inner} if both ends lie in one $K_j$, and \emph{outer} otherwise. As $h\ge3$, different sets $K_j$ have at most one common point, so an inner segment belongs to one $K_j$.
+
+\begin{lemma}\label{lem:gdccross}
+Two segments of $S$ without a common end cross if and only if they interleave and are either both outer or both inner in the same $K_j$.
+\end{lemma}
+
+\begin{proof}
+If $Q_j=\emptyset$, the only inner segment in $K_j$ is a hull edge, which crosses nothing. Let $Q_j\ne\emptyset$ and let $ab$ be outer. If $a,b\notin K_j$, both are strictly beyond the line of a side $uv\ne p_jp_{j+1}$ of $\conv K_j$. If $a\in K_j$, then $a$ is an end of such a side $uv$, and $b\notin K_j$ is strictly beyond its line. So $ab$ meets $\conv K_j$ at most in an end. Hence an outer segment crosses no inner one. Two inner segments of the same $K_j$ cross if and only if their ends alternate in the convex polygon $\conv K_j$, that is, if they interleave. For $i\ne j$ the sets $\conv K_i$ and $\conv K_j$ have at most a common hull point, so inner segments of different $K_i,K_j$ do not cross; they do not interleave either. Finally, remove from $\conv S$, for all $j$ with $Q_j\ne\emptyset$, the interior of $\conv K_j$ and the relative interior of the hull edge $p_jp_{j+1}$. There remains a closed region bounded by the simple polygon $W$. It contains all outer segments, and in it two segments with distinct ends on the boundary cross if and only if the ends alternate.
+\end{proof}
+
+So sides of $W$ are crossed by no segment, and crossing segments interleave. The latter is part of a theorem of Pilz and Welzl \cite[Theorem~2]{PW18} on sets with a Hamiltonian cycle of uncrossed segments.
+
+\begin{lemma}\label{lem:gdcswap}
+Let $M,M'$ be matchings whose symmetric difference is a $4$-cycle $acdb$ with $ab,cd\in M$ and $ac,bd\in M'$, where $a,c,b,d$ are in this order in $W$ in one of the two directions. Let $(u,v)$ be the set of points strictly between $u$ and $v$ in this direction. If $(a,c)$ and $(b,d)$ are not both empty, then $M\sim M'$.
+\end{lemma}
+
+\begin{proof}
+If we exchange the names $a,b$ and the names $c,d$, the sets $(a,c)$ and $(b,d)$ change places. So we may assume that $(b,d)$ is not empty. Let $s_0,\dots,s_{2n-1}$ be all points in the given direction, from the successor of $a$ to $a$, and let $F$ be the set of the sides of $W$ in $M\cap M'$. The edges at $a$ are $ab\in M$ and $ac\in M'$, so the last pair is not in $F$, and Lemma~\ref{lem:skip} applies. Its walk uses sides of $W$ outside $F$ and skips $s_is_{i+2}$ with $s_is_{i+1}\in M\cap M'$. The edges $ab$ and $cd$ interleave, so they are not sides of $W$, and $bd$ is not a side, since $(b,d)$ is not empty. If $ac$ is a side, then $c=s_0$, and the walk does not use it. So the sides used are not in $M\cup M'$, and they cross nothing.
+
+A skip interleaves only with segments at $s_{i+1}$. The only edge of $M\cup M'$ there is $s_is_{i+1}$, and the only edge of the caterpillar there is the side $s_{i+1}s_{i+2}$. So the caterpillar is plane and disjoint compatible to $M$ and $M'$.
+\end{proof}
+
+Figure~\ref{fig:cats} shows examples for both classes.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.78]
+\foreach \i/\x/\y in {0/0/2.3,1/1.48/1.76,2/2.27/0.4,3/1.99/-1.15,4/0.79/-2.16,5/-0.79/-2.16,6/-1.99/-1.15,7/-2.27/0.4,8/-1.48/1.76,9/0.12/0.31}{\coordinate (w\i) at (\x,\y);}
+\draw[mA] (w9)--(w0) (w1)--(w2) (w3)--(w6) (w4)--(w5) (w7)--(w8);\draw[mB] (w9)--(w2) (w0)--(w1) (w3)--(w6) (w4)--(w5) (w7)--(w8);
+\draw[tr] (w9)--(w8)--(w6)--(w5)--(w3)--(w2) (w0)--(w8) (w7)--(w6) (w4)--(w3) (w9)--(w1);
+\foreach \i in {0,...,9}{\node[pt] at (w\i){};}
+\node[above,font=\small] at (w0) {$y$};\node[above right,font=\small] at (w1) {$r_1$};\node[right,font=\small] at (w2) {$r_2$};\node[right,font=\small] at (w3) {$w_3$};\node[below,font=\small] at (w4) {$w_4$};\node[below,font=\small] at (w5) {$w_5$};\node[left,font=\small] at (w6) {$w_6$};\node[left,font=\small] at (w7) {$w_7$};\node[above left,font=\small] at (w8) {$w_8$};\node[below,font=\small] at (w9) {$x$};
+\begin{scope}[shift={(7.6,-0.75)},scale=1.05]
+\foreach \i/\x/\y in {0/-2.6/-1.3,1/-1.3/-0.98,2/0/-0.86,3/1.3/-0.98,4/2.6/-1.3,5/1.33/0.2,6/0.63/1.1,7/0/3,8/-0.63/1.1,9/-1.33/0.2}{\coordinate (g\i) at (\x,\y);}
+\draw[hl] (g0)--(g4)--(g7)--(g0);
+\draw[mA] (g1)--(g3) (g2)--(g8) (g0)--(g9) (g4)--(g5) (g6)--(g7);\draw[mB] (g1)--(g2) (g3)--(g8) (g0)--(g9) (g4)--(g5) (g6)--(g7);
+\draw[tr] (g2)--(g3)--(g4)--(g6)--(g8)--(g9)--(g1) (g5)--(g6) (g7)--(g8) (g0)--(g1);
+\foreach \i in {0,...,9}{\node[pt] at (g\i){};}
+\node[left,font=\small] at (g0) {$p_0$};\node[right,font=\small] at (g4) {$p_1$};\node[above,font=\small] at (g7) {$p_2$};
+\node[above left=-1pt,font=\small] at (g1) {$a$};\node[above right=-1pt,font=\small] at (g2) {$c$};\node[above right=-2pt,font=\small] at (g3) {$b$};\node[left,font=\small] at (g8) {$d$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: a wheel set with $10$ points, a matching (thick, solid), the matching after the change of Lemma~\ref{lem:wheelmove} (dashed), and the one-legged caterpillar of Case~B of its proof, with the spine $x,w_8,w_6,w_5,w_3,w_2$. Right: a generalized double circle with $h=3$, two matchings as in Lemma~\ref{lem:gdcswap}, and the caterpillar of the walk from $c$ to $a$. Edges of both matchings are drawn in both styles.}\label{fig:cats}
+\end{figure}
+
+\begin{lemma}\label{lem:gdcstep}
+For a matching $M$ let $\iota(M)$ be the number of pairs of edges of $M$ that interleave. If $\iota(M)>0$ and $2n\ge6$, there is a matching $M'\sim M$ with $\iota(M')<\iota(M)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:gdccross}, an interleaving pair in $M$ consists of an inner and an outer edge. We say that an inner edge of $M$ in $K_j$ \emph{covers} the points of $K_j$ strictly between its ends that are matched by outer edges. So there is a \emph{covering edge}, that is, one that covers a point. It is \emph{minimal} if no covering edge has both ends strictly between its ends. An edge with both ends strictly between those of a covering edge is not a hull edge. So if some covering edge is not a hull edge, some minimal one is not. We choose a minimal covering edge $ab$, and we choose it not to be a hull edge if this is possible. Let $a,b\in K_j$, with $a$ before $b$ in the order from $p_j$ to $p_{j+1}$. If $ab$ is not a hull edge, we may assume by reflection that $b\ne p_{j+1}$. Let $c$ be the last point covered by $ab$, let $d$ be its partner, and let
+\[ M'=M\setminus\{ab,cd\}\cup\{ac,bd\}. \]
+The segments $ac$ and $bd$ do not interleave. An edge of $M$ other than $ab$ and $cd$ that crosses $ac$ is inner in $K_j$ and interleaves with $ac$ but not with $ab$. So it has both ends strictly between $a$ and $b$ and covers $c$, against minimality. If $bd$ is outer, an edge of $M$ other than $ab$ and $cd$ that crosses $bd$ is outer and interleaves with $bd$ but not with $cd$. So it has an end strictly between $c$ and $b$, against the choice of $c$.
+
+\emph{$ab$ is not a hull edge.} As $b\ne p_j,p_{j+1}$ and $d\notin K_j$, $bd$ is outer. So $M'$ is a matching. The neighbours of $b$ in $W$ are in $K_j$, so $(b,d)$ is not empty, and Lemma~\ref{lem:gdcswap} gives $M\sim M'$.
+
+\emph{$ab=p_jp_{j+1}$.} Then all covering edges are hull edges. If $bd$ is inner, it lies in $K_{j+1}$, and an edge of $M$ that crosses it is inner in $K_{j+1}$ and covers $d$. So it is the hull edge $p_{j+1}p_{j+2}$, but this one ends in $b$. So $M'$ is a matching. By Lemma~\ref{lem:gdcswap}, $M\sim M'$ unless $(a,c)$ and $(b,d)$ are empty. By reflection the same holds for the first point $c_1$ covered by $ab$ and its partner $d_1$: the matching $M\setminus\{ab,c_1d_1\}\cup\{bc_1,ad_1\}$ is adjacent to $M$ unless $(c_1,b)$ and $(d_1,a)$ are empty. If both failed, then $c_1=c$ and $d_1=d$, and $S$ would have only four points, against $2n\ge6$.
+
+It remains to see that $\iota$ drops. Let $a,c,b,d$ be the four points concerned, in cyclic order. The removed edges $ab$ and $cd$ interleave, the new ones do not. A third edge of $M$ splits $W$ into two arcs. If it splits the four points into $\{a,d\}$ and $\{c,b\}$ or into $\{a,c\}$ and $\{b,d\}$, it interleaves with both removed edges and with none or two of the new ones. If it splits off one point, it interleaves with one removed and one new edge, and otherwise with none. So $\iota(M')<\iota(M)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E} for generalized double circles]
+By Lemma~\ref{lem:gdcstep} every matching of $S$ is joined to one without interleaving edges. Let $S^*$ be a set of $2n$ points in convex position with the cyclic order $W$. In $S^*$ two segments cross if and only if they interleave. So the matchings of $S$ without interleaving edges are exactly the matchings of $S^*$, and by Lemma~\ref{lem:gdccross} a one-legged caterpillar that is plane on $S^*$ and disjoint compatible to two of them there has these properties on $S$ as well. For $2n\ge10$ the graph $\DCG_{S^*}(\CC)$ is connected by \cite[Theorem~13]{AOPPTV22}; for $2n=10$ it is also covered by our computation (Section~\ref{sec:comp}). In the proof given there (arXiv version) the index ranges for odd $x$ contain a slip: in its notation, the exchange along a cycle $u_0\dots u_xv_y\dots v_0$ is divided into those along the $4$-cycles $v_0u_{2i}u_{2i+1}u_{2i+2}$ with $0\le i\le(x-3)/2$, $u_{x-1}v_{2i}v_{2i+1}v_{2i+2}$ with $0\le i\le(y-3)/2$, and $u_{x-1}u_xv_yv_{y-1}$.
+\end{proof}
+
+\section{Double circles: the diameter of the path graph}\label{sec:six}
+
+In this section we prove the bounds of Theorem~\ref{thm:C}. The setting and the notation are those of Section~\ref{sec:dc}; in particular $M\sim M'$ again refers to paths. Mirror images reverse the cyclic order of $W$. We call a matching \emph{sideless} if it contains no side. Any two sideless matchings are adjacent, because the $2n-1$ sides that remain when one side is removed from the polygon $W$ form a spanning path and cross nothing. Theorem~\ref{thm:C} consists of Theorem~\ref{thm:dcconn}, Theorem~\ref{thm:six}, Proposition~\ref{prop:three} and the diameters for $3\le n\le8$, which are computed (Section~\ref{sec:comp}).
+
+\subsection{Plan}
+
+The flips of Section~\ref{sec:dc} change a matching in one place, and this cannot give a constant bound. Here we change it in many places at once. For $n\ge6$ we go from any matching $M$ in three steps to a sideless matching $N$, and we choose $N$ such that two given matchings lead to the same $N$. This gives the bound $3+3=6$.
+
+\emph{Step 1.} The polygon $W$ becomes a closed curve in $G_M$ if it is rerouted near every side in $M$. Two reroutings can be too close to each other, and this happens only at certain ends of chords, which we call bad. The first step $M\sim M_1$ removes all bad ends. One spanning path serves all repairs.
+
+\emph{Step 2.} For $M_1$ the reroutings give a closed curve $\Omega$ in $G_{M_1}$. We construct a matching $M_2$ that also avoids $\Omega$. It has almost no sides. All its sides, except at most one, are far apart from each other.
+
+\emph{Step 3.} For two matchings $M_2,M_2'$ that arise in this way we reroute $W$ near their few sides, and we find one sideless matching $N$ that is compatible with both reroutings.
+
+\subsection{Gaps and bad ends}
+
+Let $M$ be a matching with a chord and let $Q$ be the $q$-end of a chord. We read $W^*$ from $Q$ onwards up to the next letter that is an end of a chord. The letters in between are free and matched among themselves by short edges. So they are matched as $p_iq_i,p_{i+1}q_{i+1},\dots$, and the next end of a chord is a $p$-letter. These $r\ge0$ short edges form the \emph{right gap} of $Q$, the number $r$ is its \emph{size}, and the $p$-letter after it is its \emph{$p$-end}. The mirror image is the \emph{left gap} of $Q$, with short edges $q_{i-1}p_i$. So $q$-ends and $p$-ends alternate along $W^*$, every side in $M$ lies in exactly one gap, and every $p$-end is the $p$-end of one left and one right gap. The letters of a gap and its two ends lie in one region.
+
+A $q$-end is \emph{bad} if both its gaps have size $1$ and both their $p$-ends are not fat.
+
+\begin{figure}[ht]
+\centering
+\newcommand{\sevenpts}{\foreach \i in {0,2,4,6}{\node[pt] at (\i,0){};}\foreach \i in {1,3,5}{\node[op] at (\i,0){};}
+\foreach \i/\l in {0/P',1/x',2/p',3/Q,4/p,5/x,6/P}{\node[below,font=\scriptsize] at (\i,-0.42) {$\strut\l$};}}
+\begin{tikzpicture}[x=0.66cm,y=0.66cm]
+\draw[hl] (-0.5,0)--(9.6,0);
+\draw[mA] (1,0)--(2,0) (4,0)--(5,0);\draw[mA] (3,0) .. controls (3.6,2.9) and (8.4,2.9) .. (9.2,0);\draw[mA] (6,0) .. controls (6.4,1.3) and (7.6,1.3) .. (8,0);\draw[mA] (0,0) .. controls (-0.1,0.5) and (-0.3,0.7) .. (-0.7,0.9);
+\sevenpts\node[op] at (8,0){};\node[pt] at (9.2,0){};\node[below,font=\scriptsize] at (8,-0.42) {$\strut Z$};
+\node[font=\small] at (5.6,1.3) {$R$};
+\draw[->] (10.1,0.4)--(11,0.4);
+\begin{scope}[shift={(12,0)}]
+\draw[hl] (-0.5,0)--(9.6,0);
+\draw[mA] (1,0)--(2,0);\draw[mA] (4,0) .. controls (4.4,-0.6) and (5.6,-0.6) .. (6,0);\draw[mA] (3,0) .. controls (3.6,2.9) and (8.4,2.9) .. (9.2,0);\draw[mA] (5,0) .. controls (5.4,1.5) and (7.4,1.5) .. (8,0);\draw[mA] (0,0) .. controls (-0.1,0.5) and (-0.3,0.7) .. (-0.7,0.9);
+\sevenpts\node[op] at (8,0){};\node[pt] at (9.2,0){};\node[below,font=\scriptsize] at (8,-0.42) {$\strut Z$};
+\end{scope}
+\begin{scope}[shift={(1.5,-3.6)}]
+\draw[hl] (-0.5,0)--(6.6,0);
+\draw[mA] (1,0)--(2,0) (4,0)--(5,0);\draw[mA] (3,0) .. controls (3.5,1.5) and (5.5,1.5) .. (6,0);\draw[mA] (0,0) .. controls (-0.1,0.5) and (-0.3,0.7) .. (-0.7,0.9);
+\sevenpts\node[font=\small] at (4.5,0.55) {$R$};
+\end{scope}
+\draw[->] (10.1,-3.2)--(11,-3.2);
+\begin{scope}[shift={(13.5,-3.6)}]
+\draw[hl] (-0.5,0)--(6.6,0);
+\draw[mA] (2,0)--(3,0);\draw[mA] (4,0) .. controls (4.4,-0.6) and (5.6,-0.6) .. (6,0);\draw[mA] (1,0) .. controls (1.6,1.7) and (4.4,1.7) .. (5,0);\draw[mA] (0,0) .. controls (-0.1,0.5) and (-0.3,0.7) .. (-0.7,0.9);
+\sevenpts
+\end{scope}
+\end{tikzpicture}
+\caption{A bad $q$-end $Q$ and the two repairs, drawn along a piece of the word $W$: sides are drawn on the line, hull edges below it and all other edges above it, so that crossings are those of Lemma~\ref{lem:cross}. Full dots are $p$-points, open dots $q$-points. The side $x'p'$ is the left gap of $Q$ and $px$ is its right gap. Top: move (a), if the region $R$ is not a leaf. Bottom: move (b), if $R$ is a leaf.}\label{fig:bad}
+\end{figure}
+
+\begin{lemma}\label{lem:step1}
+Let $n\ge4$ and let $M$ have a chord. There is a matching $M_1$ without bad $q$-ends such that $M_1=M$ or $M_1\sim M$.
+\end{lemma}
+
+\begin{proof}
+\emph{The path.} Let the root $R_0$ be a leaf of the tree of regions, $Q_0$ the $q$-end of its only chord, and $C$ the walk of Lemma~\ref{lem:walk}. If $X(R_0)=\emptyset$, let $\Gamma$ be $C$ without one edge. Otherwise let $\Gamma$ be the path of Lemma~\ref{lem:open} or, if $R_0$ precedes $Q_0$, its mirror image. So $\Gamma$ is a plane spanning path in $G_M$.
+
+\emph{A bad $q$-end.} Let $Q$ be bad and let $R$ be the region whose own chord is the chord at $Q$. By reflection let $R$ follow $Q$. Then $W$ contains the consecutive points
+\[ P',\,x',\,p',\,Q,\,p,\,x,\,P \]
+with the short edges $x'p'$ and $px$, where $P$ and $P'$ are the $p$-ends of the gaps of $Q$ (Figure~\ref{fig:bad}). None of the four $p$-points is in a fat letter. The seven points are different, since $P=P'$ would mean that $W^*$ has six letters, none of them fat, and $n=3$.
+
+As $p$ is free, $R$ is treated in the proof of Lemma~\ref{lem:walk} by (ii), and $x$ is the first point of $X(R)$. So $C$ contains $p',p,Q,x_m,\dots,x_2,x_1=x,P$. Moreover $C$ contains the hull edge $P'p'$: this is the default step at the free letter $x'$, and it is changed only if the $q$-letter $Q$ on the other side of the partner $p'$ of $x'$ is the $q$-end of the own chord of the region of $x'$; but the chord at $Q$ is the own chord of $R$. So we have:
+\begin{itemize}
+\item[(W1)] In $\Gamma$ the neighbours of $p$ are among $p',Q$; those of $p'$ among $p,P'$; those of $x$ are among $P$ and $Q$ (if $m=1$) or among $P$ and $x_2$ (if $m\ge2$); those of $Q$ are among $p,x_m$ and, if $Q=Q_0$, also $x'$.
+\end{itemize}
+In the last case $R_0$ precedes $Q$, and $x'$ is the only element of $X(R_0)$, because all free letters of a leaf lie in one gap.
+
+\emph{Move \textup{(a)}: $R$ is not a leaf.} Let $Z$ be the partner of $P$. Then $Z\ne Q$, since a chord $PQ$ and the gap $p,x$ would leave no other letters for $R$. Replace $px,PZ$ by $pP,xZ$. The hull edge $pP$ is not in $\Gamma$ by (W1). The segment $xZ$ joins two points of $R$, so it crosses no edge of $M$, and it is not in $\Gamma$ by (W1), since $Z$ is an end of a chord and $Z\ne Q$. We show that no edge of $\Gamma$ crosses $xZ$. An edge of $\Gamma$ that is not a side or a hull edge joins two points of one region. Let $E$ be the open arc of $W$ between $x$ and $Z$ that contains $P$. The regions beyond the chord $PZ$ have all their points in $E\cup\{Z\}$. All other regions except $R$ have no point in $E$, as $P$ is a point of only the two regions at its chord. The only point of $R$ in $E$ is $P$, and by Lemma~\ref{lem:walk} and its proof no edge of $\Gamma$ between two points of $R$ other than a side or hull edge ends in $P$. So no edge of $\Gamma$ crosses $xZ$.
+
+\emph{Move \textup{(b)}: $R$ is a leaf.} Then $P$ is the partner of $Q$ and $X(R)=\{x\}$. Replace $QP,px,x'p'$ by $pP,p'Q,xx'$. By (W1) none of the three new edges is in $\Gamma$. The first two are a hull edge and a side, and $xx'$ cuts off $p',Q,p$. By (W1) every edge of $\Gamma$ with an end in $\{p',Q,p\}$ is a side, a hull edge or one of $Qx,Qx'$. So no edge of $\Gamma$ crosses $xx'$.
+
+\emph{All together.} We make move (a) at every bad $Q$ whose region $R$ is not a leaf. Then we make move (b) at every bad $Q$ whose region $R$ is a leaf, except if $P$ has become part of a fat letter by a move (a). Let $M_1$ be the result. The moves do not disturb each other. Different $q$-ends have different gaps. Suppose that the moves (a) at $Q$ and $\widetilde Q$ remove the same chord, at $P$. Then the regions $R$ and $\widetilde R$ whose own chords end in $Q$ and $\widetilde Q$ are the two regions at this chord. It is the own chord of one of them, say of $\widetilde R$. So it joins $P$ to $\widetilde Q$, and $\widetilde R$ is a leaf, a contradiction. The chord removed by a move (b) is not removed by a move (a), by the exception. The segments $xZ$ of different moves (a) lie in different regions and do not cross by (V2). The segment $xx'$ of a move (b) cuts off three points, which are matched to each other and to $P$ by a side and a hull edge. So $M_1$ is a matching, and $\Gamma$ shows $M\sim M_1$ if $M_1\ne M$.
+
+\emph{There is no bad $q$-end in $M_1$.} After move (a) the points $p,x,P$ form a fat letter with the partner $Z$, and the gap of $Q$ on this side has size $0$. After move (b) they form a fat letter with the partner $x'$, the edge $p'Q$ is short, $Q$ is no longer an end of a chord, and the new $q$-end $x'$ has a gap of size $0$ on the side of $P'$. All other gaps have the same edges and $p$-ends as before; a $p$-end may have become fat, but no fat letter has disappeared. So a bad $q$-end of $M_1$ would be a bad $q$-end of $M$ at which no move was made. For such a $q$-end the $p$-end $P$ has become fat, so it is not bad.
+\end{proof}
+
+\subsection{The closed curve of a matching without bad ends}
+
+Let $n\ge4$ and let $M_1$ be a matching without bad $q$-ends that contains a side; $M_1=A$ and $M_1=B$ are allowed. We define changes of the cyclic word $W$ (Figure~\ref{fig:changes}).
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $\alpha_i$: exchange $q_{i-1}$ and $p_i$. The sides $p_{i-1}q_{i-1}$ and $p_iq_i$ disappear, the edges $p_{i-1}p_i$ and $q_{i-1}q_i$ appear.
+\item $\beta_i$: exchange $p_i$ and $q_i$. The sides $q_{i-1}p_i$ and $q_ip_{i+1}$ disappear, the edges $q_{i-1}q_i$ and $p_ip_{i+1}$ appear.
+\item $\tau_i$: replace $q_ip_{i+1}q_{i+1}p_{i+2}q_{i+2}$ by $p_{i+1}q_iq_{i+2}q_{i+1}p_{i+2}$. The sides $p_iq_i$, $p_{i+1}q_{i+1}$, $p_{i+2}q_{i+2}$ and $q_{i+2}p_{i+3}$ disappear, the edges $p_ip_{i+1}$, $q_iq_{i+2}$, $q_{i+1}q_{i+2}$ and $p_{i+2}p_{i+3}$ appear.
+\item $\tau_i'$: the mirror image of $\tau_i$, which replaces $q_{i-1},p_{i-1},q_{i-2},p_{i-2},q_{i-3}$, read in this direction, by $p_{i-1},q_{i-1},q_{i-3},q_{i-2},p_{i-2}$.
+\end{itemize}
+The two or five consecutive points that are moved form the \emph{block} of the change. If any two blocks of a set of changes are \emph{separated}, that is, there is at least one point between them on both sides, all changes can be made together, and the lists of the edges that appear and disappear are united. Every edge that appears has an end in the block of its change.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.78cm,y=0.78cm]
+\draw[hl] (-0.4,0)--(3.4,0);
+\draw[mA] (2,0)--(3,0);
+\draw[tr,line width=1pt] (0,0) .. controls (0.4,-0.6) and (1.6,-0.6) .. (2,0) (1,0)--(2,0) (1,0) .. controls (1.4,0.8) and (2.6,0.8) .. (3,0) (3,0)--(3.5,0) (0,0)--(-0.5,0);
+\foreach \i in {0,2}{\node[pt] at (\i,0){};}\foreach \i in {1,3}{\node[op] at (\i,0){};}
+\foreach \i/\l in {0/p_{i-1},1/q_{i-1},2/p_i,3/q_i}{\node[below,font=\scriptsize] at (\i,-0.45) {$\strut\l$};}
+\node[font=\small] at (1.5,1.25) {$\alpha_i$};
+\begin{scope}[shift={(5.3,0)}]
+\draw[hl] (-0.4,0)--(3.4,0);
+\draw[mA] (0,0)--(1,0);
+\draw[tr,line width=1pt] (0,0) .. controls (0.4,0.8) and (1.6,0.8) .. (2,0) (1,0)--(2,0) (1,0) .. controls (1.4,-0.6) and (2.6,-0.6) .. (3,0) (3,0)--(3.5,0) (0,0)--(-0.5,0);
+\foreach \i in {1,3}{\node[pt] at (\i,0){};}\foreach \i in {0,2}{\node[op] at (\i,0){};}
+\foreach \i/\l in {0/q_{i-1},1/p_i,2/q_i,3/p_{i+1}}{\node[below,font=\scriptsize] at (\i,-0.45) {$\strut\l$};}
+\node[font=\small] at (1.5,1.25) {$\beta_i$};
+\end{scope}
+\begin{scope}[shift={(10.6,0)}]
+\draw[hl] (-0.4,0)--(6.4,0);
+\draw[mA] (0,0)--(1,0) (2,0)--(3,0) (4,0)--(5,0);
+\draw[tr,line width=1pt] (0,0) .. controls (0.4,-0.6) and (1.6,-0.6) .. (2,0) (1,0)--(2,0) (1,0) .. controls (1.8,1.5) and (4.2,1.5) .. (5,0) (3,0) .. controls (3.4,0.7) and (4.6,0.7) .. (5,0) (3,0)--(4,0) (4,0) .. controls (4.4,-0.6) and (5.6,-0.6) .. (6,0) (6,0)--(6.5,0) (0,0)--(-0.5,0);
+\foreach \i in {0,2,4,6}{\node[pt] at (\i,0){};}\foreach \i in {1,3,5}{\node[op] at (\i,0){};}
+\foreach \i/\l in {0/p_i,1/q_i,2/p_{i+1},3/q_{i+1},4/p_{i+2},5/q_{i+2},6/p_{i+3}}{\node[below,font=\scriptsize] at (\i,-0.45) {$\strut\l$};}
+\node[font=\small] at (3,1.45) {$\tau_i$};
+\end{scope}
+\end{tikzpicture}
+\caption{The changes $\alpha_i$, $\beta_i$ and $\tau_i$ of the word $W$, drawn as in Figure~\ref{fig:bad}. The thin line is the closed curve after the change. Thick sides are examples of edges of $M_1$ that the curve avoids after the change.}\label{fig:changes}
+\end{figure}
+
+\paragraph{Rules.} For a right gap $p_jq_j,\dots,p_{j+r-1}q_{j+r-1}$ of $Q=q_{j-1}$ we use the following changes.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item $r=1$ and the $p$-end is fat: $\alpha_{j+1}$; here $p_{j+1}$ is the first point of the fat letter.
+\item $r=1$ and the $p$-end is not fat: $\alpha_j$, whose block contains $Q$.
+\item $r$ even: $\alpha_{j+1},\alpha_{j+3},\dots,\alpha_{j+r-1}$.
+\item $r\ge3$ odd: $\tau_j,\alpha_{j+4},\alpha_{j+6},\dots,\alpha_{j+r-1}$.
+\end{itemize}
+For left gaps we use the mirror images, with $\beta$ for $\alpha$ and $\tau'$ for $\tau$. For $M_1=A$ we use the last two rules with $j=0$ and $r=n$, for $M_1=B$ their mirror images. There is one exception, needed in the proof of Lemma~\ref{lem:step2}: suppose that the changes obtained in this way are exactly the pairs $\alpha_i,\beta_{i+1}$ for the letters $(p_iq_ip_{i+1})$ of a nonempty set of fat letters. Then in one of these pairs we replace $\alpha_i$, which belongs to the right gap $p_{i-1}q_{i-1}$, by $\alpha_{i-1}$.
+
+\emph{The blocks are separated.} Within one gap this is clear; for example, the block of $\tau_j$ ends with $q_{j+2}$ and the next one is $\{q_{j+3},p_{j+4}\}$. The blocks of a right gap contain only points of the gap, except that for $r=1$ the block of $\alpha_j$ contains $Q$ and that of $\alpha_{j+1}$ the first point of the fat $p$-end. The point $Q$ is in blocks of both its gaps only if $Q$ is bad, which is excluded; in the exceptional case only one block contains a $q$-end. If only one of the gaps uses $Q$, no block of the other gap contains the $p$-point next to $Q$ in it, and this point separates; if none uses $Q$, then $Q$ separates. A $p$-end that is not fat is in no block, and the middle point of a fat $p$-end is in no block. For $M_1=A$ and even $n$ the blocks are $\{q_i,p_{i+1}\}$ for $i=0,2,\dots,n-2$, and for odd $n$ the point $p_0$ separates the last block from the one of $\tau_0$. The case $M_1=B$ is the mirror image.
+
+So the changes give a Hamiltonian cycle $\Omega$ on $S$.
+
+\begin{lemma}\label{lem:omega}
+$\Omega$ is plane and lies in $G_{M_1}$.
+\end{lemma}
+
+\begin{proof}
+Every side in $M_1$ lies in a gap and disappears by the rules. The hull edge that appears with $\alpha_i$ is $p_{i-1}p_i$, and $p_i$ is matched to $q_i$ or is the first point of a fat letter, so it is not in $M_1$. The same holds for $\beta_i$ by reflection. The hull edges that appear with $\tau_i$ have the ends $p_i$ and $p_{i+2}$, which are matched by sides. The edge $q_{i-1}q_i$ of $\alpha_i$ or $\beta_i$ cuts off $p_i$, which is matched to one of its ends or by a hull edge, and one of its ends is a free letter. So it is not in $M_1$ and crosses no edge of $M_1$. The edges $q_iq_{i+2}$ and $q_{i+1}q_{i+2}$ of $\tau_i$ cut off $p_{i+1},q_{i+1},p_{i+2}$ and $p_{i+2}$, respectively, and these points are matched by the sides $p_{i+1}q_{i+1}$ and $p_{i+2}q_{i+2}$. So $\Omega$ lies in $G_{M_1}$. The edges of $\Omega$ that are neither sides nor hull edges join two $q$-points. The points that they cut off are not ends of others, except that $q_iq_{i+2}$ in $\tau_i$ cuts off $q_{i+1}$, whose only such edge is $q_{i+1}q_{i+2}$. So $\Omega$ is plane.
+\end{proof}
+
+Let $\Ia$ and $\Ib$ be the sets of the indices $i$ for which $\alpha_i$ and $\beta_i$ are used. We read off when another matching is compatible with $\Omega$.
+\begin{itemize}
+\item[(W2)] A matching $M'$ has no edge that crosses an edge of $\Omega$ if the following holds: for $i\in\Ia$ the point $p_i$ is matched in $M'$ to $q_i$ or $p_{i+1}$; for $i\in\Ib$ it is matched to $q_{i-1}$ or $p_{i-1}$; for every $\tau_i$ in use the edges $p_{i+1}p_{i+2}$ and $q_iq_{i+1}$ are in $M'$, and correspondingly for every $\tau'_i$.
+\end{itemize}
+Indeed, the points named here are the only ones that edges of $\Omega$ other than sides and hull edges cut off, and an edge to an end of such an edge does not cross it.
+
+For $i\in\Ia$ let $a_i=\{p_i,p_{i+1}\}$, and for $i\in\Ib$ let $b_i=\{p_{i-1},p_i\}$. The block of $\alpha_i$ is $\{q_{i-1},p_i\}$ and that of $\beta_i$ is $\{p_i,q_i\}$. As blocks are separated, two of the changes $\alpha_i,\alpha_{i+1}$, or $\beta_i,\beta_{i+1}$, or $\alpha_i,\beta_i$ are never used together. So the sets $a_i$ are pairwise disjoint, the sets $b_i$ are pairwise disjoint, and as $n\ge4$, $a_i$ and $b_k$ have a common point only if $k=i+1$, when they are equal, or $k=i+2$, when they share $p_{i+1}$. Moreover, the points $p_{i+1},p_{i+2}$ of a change $\tau_i$ in use are in no $a_k$ and no $b_k$, since the block of $\alpha_k$ or $\beta_k$ would meet or touch the block of $\tau_i$; the same holds for $\tau'_i$. Let $J$ be the set of all $j$ with $j-1\in\Ia$ and $j+1\in\Ib$.
+\begin{itemize}
+\item[(W3)] If $J$ has at least two elements, two cyclically consecutive elements differ by at least $4$.
+\end{itemize}
+Indeed, if $j,j+1\in J$, both $\alpha_{j-1}$ and $\alpha_j$ are used. If $j,j+2\in J$, both $\beta_{j+1}$ and $\alpha_{j+1}$ are used. If $j,j+3\in J$, both $\beta_{j+1}$ and $\alpha_{j+2}$ are used, and their blocks contain $q_{j+1}$.
+
+\subsection{The second matching}
+
+\begin{lemma}\label{lem:arcs}
+Let a cyclic sequence of $2m\ge2$ letters be cut into arcs, that is, sets of consecutive letters, of at most $m$ letters each. Then there is a perfect matching of the letters without interleaving edges in which no edge has both ends in one arc.
+\end{lemma}
+
+\begin{proof}
+We use induction on $m$. Let $U$ be a longest arc. It has at most $m<2m$ letters, so there is a next arc $U'\ne U$. We match the last letter of $U$ to the first letter of $U'$ and delete both. If an arc other than $U$ and $U'$ had $m$ letters, so would $U$, and $U'$ would be empty. So all arcs have at most $m-1$ letters now. The matching of the rest does not interleave with an edge between two neighbours.
+\end{proof}
+
+\begin{lemma}\label{lem:step2}
+Let $n\ge4$ and let $M_1$ have no bad $q$-end. There are a matching $M_2$ with $M_2=M_1$ or $M_2\sim M_1$ and a set $J$ of indices, such that cyclically consecutive elements of $J$ differ by at least $4$ if $|J|\ge2$ and the following holds.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[\textup{(a)}] For every $j\in J$ the edges $p_{j-1}p_j$ and $q_jp_{j+1}$ are in $M_2$.
+\item[\textup{(b)}] $M_2$ contains at most one further side.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+If $M_1$ is sideless, take $M_2=M_1$ and $J=\emptyset$. Otherwise we use $\Omega,\Ia,\Ib$ and $J$ from above and begin with the following edges of $M_2$:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item for every $\tau_i$ in use the edges $p_{i+1}p_{i+2}$ and $q_iq_{i+1}$, and the mirror images for every $\tau_i'$;
+\item the hull edges $a_i$ for $i\in\Ia$ and $b_k$ for $k\in\Ib$, except $b_{j+1}$ for $j\in J$;
+\item the side $q_jp_{j+1}$ for $j\in J$.
+\end{itemize}
+
+\emph{These edges are disjoint and satisfy \textup{(W2)}.} If $a_i$ and $b_k$ share exactly one point, then $k=i+2$ and $j=i+1\in J$, and $b_k$ is left out. For $j\in J$ the point $p_{j+1}$ is in no other $a_i$ or $b_k$, since the changes $\alpha_j$, $\alpha_{j+1}$ and $\beta_{j+2}$ are not used beside $\alpha_{j-1}$ and $\beta_{j+1}$. The points $q_j$ and $p_{j+1}$ are in no block of a $\tau_i$ or $\tau'_i$, since $p_{j+1}$ lies in the block of $\beta_{j+1}$ and $q_j$ next to it. So no point is used twice. All $a_i$ are used, and for $k=j+1$ with $j\in J$ the point $p_k$ is matched to $q_{k-1}$. So the conditions of (W2) hold.
+
+\emph{None of these edges is in $\Omega$.} The side $q_jp_{j+1}$ disappears by $\beta_{j+1}$. The hull edges of $\Omega$ are $p_{t-1}p_t$ for $t\in\Ia$, $p_tp_{t+1}$ for $t\in\Ib$, and the first and the last hull edge at a $\tau_t$ or $\tau_t'$. If $a_i$ were one of them, the block of $\alpha_i$ would meet or touch the block of $\alpha_{i+1}$, $\beta_i$, $\tau_i$, $\tau_{i-2}$, $\tau'_{i+1}$ or $\tau'_{i+3}$. The case $b_k$ is the mirror image. The edges $p_{i+1}p_{i+2}$ and $q_iq_{i+1}$ do not appear by $\tau_i$. As every edge that appears has an end in the block of its change, and these four points lie in the block of $\tau_i$, no other change lets them appear.
+
+\emph{Letters.} For each $a_i$ and each $b_{i+1}$ that we have put into $M_2$, the points $p_i,q_i,p_{i+1}$ form a letter $F_i$ of type $p$ with the \emph{centre} $q_i$. We delete the \emph{matched groups}, which are the four points $q_i,p_{i+1},q_{i+1},p_{i+2}$ for every $\tau_i$, their mirror images for every $\tau'_i$, and the two points $q_j,p_{j+1}$ for every $j\in J$. All other points are single letters and their own centres. The centre $q_i$ of $F_i$ is in no matched group: it lies next to the block of $\alpha_i$ or $\beta_{i+1}$, so in no block of a $\tau$ or $\tau'$, and $q_i=q_j$ with $j\in J$ would mean that $\alpha_j$ is used together with $\alpha_{j-1}$ or that $b_{j+1}$ was not left out. The letters that remain form a cyclic sequence $V$. The types $p$ and $q$ alternate in $V$, since each matched group consists of an even number of consecutive points. So $|V|$ is even. Moreover, $V$ is not empty, since there is a change in use, and every such change leaves a letter: $\tau_i$ the point $q_{i+2}$ (similarly $\tau'_i$), $\alpha_i$ the letter $F_i$, and $\beta_i$ the letter $F_{i-1}$ or, if $b_i$ was left out, $F_{i-2}$. We shall match $V$ without interleaving edges and put the segments between the centres of matched letters into $M_2$. Then $M_2$ is a matching: such a segment joins letters of different types, every matched group lies on one side of it, the centres have the cyclic order of the letters, and the points $p_i,p_{i+1}$ of $F_i$ are matched by a hull edge. The conditions of (W2) remain satisfied.
+
+\emph{Links.} We call two neighbours $u,v$ in $V$ \emph{badly linked} if they are neighbours in $W$ without a matched group between them, and either both are single, or they are $q_{i-1},F_i$ with $i\in\Ia$, or $F_{i-1},q_i$ with $i\in\Ib$. All other links in the cyclic sequence $V$ are \emph{good}.
+\begin{itemize}
+\item[(W4)] If the segment between the centres of a $p$-letter and a $q$-letter of $V$ is an edge of $\Omega$, the two letters are badly linked.
+\end{itemize}
+To see this, note that the segment is not a hull edge, as the centre of a $q$-letter is a $q$-point. If it is a side, both letters are single, since the centre of $F_i$ is a $q$-point, and the link is bad. Otherwise it joins two $q$-points, one of which is the centre of some $F_i$. The edges of this kind that come from a $\tau_i$ or $\tau'_i$ have an end in a matched group. So the segment is $q_{t-1}q_t$ with $t\in\Ia\cup\Ib$. If the $p$-letter is $F_t$, then $p_t$ is matched to $p_{t+1}$, so $t\notin\Ib$ by (W2), $t\in\Ia$, and the link is bad. If it is $F_{t-1}$, then $p_t$ is matched to $p_{t-1}$, so $t\notin\Ia$, $t\in\Ib$, and the link is bad.
+
+\emph{There is a good link.} If there is a matched group, this is clear. Otherwise no $\tau$ or $\tau'$ is used, $J$ is empty, and as $M_1$ has a side, $\Ia\cup\Ib$ is not empty. If $i\in\Ia$ and $i+1\notin\Ib$, the link from $F_i$ to the next letter is good. If $k\in\Ib$ and $k-1\notin\Ia$, the link from $F_{k-1}$ to the letter before it is good. It remains the case that the changes used are pairs $\alpha_i,\beta_{i+1}$. By the rules, $p_i$ lies in a right gap or is the first point of a fat letter of $M_1$, and $p_{i+1}$ lies in a left gap or is the last point of a fat letter. Between a right gap and the next left gap there is a $p$-end. So $(p_iq_ip_{i+1})$ is a fat letter of $M_1$. Hence the exception in the rules was applied to some pair $\alpha_i,\beta_{i+1}$, and then $i\in J$, a contradiction.
+
+\emph{The matching of $V$.} Let $|V|=2m$. The good links cut $V$ into arcs. Let $U$ be a longest arc. If $|U|\le m$, we use Lemma~\ref{lem:arcs}. Then every edge joins different arcs, so by (W4) no edge of $M_2$ is in $\Omega$, and $\Omega$ without any edge shows $M_1\sim M_2$. If $|U|>m$, we cut $U$ between two letters $u,v$ into two parts whose sizes differ by at most $1$. The larger part has at most $m$ letters: if $|U|$ is odd, there is another arc, so $|U|+1\le2m$. The other arcs together have at most $2m-|U|<m$ letters. We use Lemma~\ref{lem:arcs} with these arcs. All badly linked pairs except $u,v$ lie in one arc. So by (W4) the only edge of $M_2$ that can be in $\Omega$ is the segment between the centres of $u$ and $v$. We delete it from $\Omega$, or any edge if it is not in $\Omega$, and get a path that shows $M_1\sim M_2$.
+
+\emph{Sides.} A side in $M_2$ is $q_jp_{j+1}$ with $j\in J$ or joins two single letters that are neighbours in $W$. The latter are badly linked, so this happens only for $u,v$. This proves (a) and~(b), and (W3) is the statement on $J$.
+\end{proof}
+
+\subsection{A common sideless neighbour}
+
+\begin{lemma}\label{lem:step3}
+Let $n\ge6$ and let $M_2,M_2'$ be matchings with the properties \textup{(a)} and \textup{(b)} of Lemma~\ref{lem:step2} for sets $J$ and $J'$ as described there. Then some sideless matching $N$ is adjacent or equal to both.
+\end{lemma}
+
+\begin{proof}
+\emph{The indices.} Let $T=J\cup J'$. For $j\in T$ let $k(j)=j$ if $j-1\in T$ and $k(j)=j+1$ otherwise. Three cyclically consecutive numbers are never all in $T$, since two of them would be in the same set $J$ or $J'$, at cyclic distance at most $2$. So $T$ consists of single numbers $t$ and pairs $t,t+1$, with a number outside $T$ between any two of these, and each of them gives one value $k=t+1$. So the set $L$ of all $k(j)$, $j\in T$, contains no two cyclically consecutive numbers.
+
+\emph{The path for $M_2$.} We make in $W$ all changes $\beta_{k(j)}$ with $j\in J$. Their blocks are separated. The resulting closed curve $\Omega'$ contains besides sides only the edges $q_{k-1}q_k$ and $p_kp_{k+1}$ with $k=k(j)$, and it does not contain the sides $q_{k-1}p_k$ and $q_kp_{k+1}$. So it does not contain $q_jp_{j+1}$, no matter whether $k(j)$ is $j$ or $j+1$. In $M_2$ the point $q_j$ is matched to $p_{j+1}$ and $p_j$ to $p_{j-1}$, so $q_{k-1}q_k$ and $p_kp_{k+1}$ are not in $M_2$. The point $p_k$, which $q_{k-1}q_k$ cuts off, is matched to $q_{k-1}$ if $k=j+1$ and by a hull edge if $k=j$. So $\Omega'$ without the further side of $M_2$ in (b), or without any edge if this side does not exist or is not in $\Omega'$, is a plane spanning path in $G_{M_2}$. It also lies in $G_N$ for every matching $N$ with the following property.
+\begin{itemize}
+\item[(W5)] $N$ is sideless, and for every $k\in L$ the edge $p_{k-1}p_k$ is in $N$ and $q_{k-1}q_k$ is not.
+\end{itemize}
+The same holds for $M_2'$. So it is enough to find a matching with the property (W5).
+
+\emph{Construction of $N$.} Every integer $\ge2$ is a sum of numbers $2$ and $3$. As $n\ge6$, there is a set $L^+\supseteq L$ with at least two elements in which cyclically consecutive elements differ by $2$ or $3$. We put the hull edges $p_{k-1}p_k$, $k\in L^+$, into $N$. For $k\in L^+$ the points $p_{k-1},q_{k-1},p_k$ form a letter $F_{k-1}$ of type $p$ with the centre $q_{k-1}$. All other points are single letters. The types alternate. We cut the cyclic sequence of letters before every $F_{k-1}$ with $k\in L^+$. The arcs are $F_{k-1},q_k$ if the next element of $L^+$ is $k+2$, and $F_{k-1},q_k,p_{k+1},q_{k+1}$ if it is $k+3$. If there is an arc with four letters, there is a second arc, and the number of letters is at least $8$, since $4+2$ letters would mean $n=5$. So no arc contains more than half of the letters. We match the letters by Lemma~\ref{lem:arcs} and put the segments between the centres into $N$. This gives a matching $N$, since the centres have the cyclic order of the letters and hull edges cross nothing. Two points in different letters that are neighbours in $W$ belong to letters in one arc, except $q_{k-2}$ and $p_{k-1}$ for $k\in L^+$, and $p_{k-1}$ is not a centre. So $N$ is sideless. As $F_{k-1}$ and $q_k$ lie in one arc, $q_{k-1}q_k$ is not in $N$. So (W5) holds.
+\end{proof}
+
+\begin{theorem}\label{thm:six}
+For every $n\ge3$ and every double circle $S$ on $2n$ points the diameter of $\DCG_S(\PP)$ is at most $6$. For $n\ge6$ every matching has distance at most $3$ from a sideless matching.
+\end{theorem}
+
+\begin{proof}
+Let $n\ge6$ and let $M$ and $M'$ be matchings. If $M$ has no chord, it is $A$ or $B$, and we put $M_1=M$. Otherwise we take $M_1$ from Lemma~\ref{lem:step1}. Lemma~\ref{lem:step2} gives $M_2$. In the same way $M'$ leads to $M_1'$ and $M_2'$, and Lemma~\ref{lem:step3} gives $N$. So the distance of $M$ and $M'$ is at most $3+3$. For $n=3$ and $n=4$ the bound $2n-3$ of Theorem~\ref{thm:dcconn} is at most $5$, and for $n=5$ the diameter is $2$ by computation (Section~\ref{sec:comp}).
+\end{proof}
+
+\subsection{A lower bound}
+
+\begin{proposition}\label{prop:three}
+For $n=18$, $n=20$ and every $n\ge22$ the diameter of $\DCG_S(\PP)$ for a double circle $S$ on $2n$ points is at least $3$.
+\end{proposition}
+
+\begin{proof}
+We number the points $0,\dots,2n-1$ in the order of $W$, so that $p_j=2j$ and $q_j=2j+1$, and compute with these numbers modulo $2n$. Let $k\ge1$ and $2k\le n$. Let $U$ contain the edges $\{4i,4i+3\}$ and $\{4i+1,4i+2\}$, and let $V$ contain $\{4i+1,4i+4\}$ and $\{4i+2,4i+3\}$, for $0\le i<k$. The other points are consecutive in both cases, and we match them by sides. Then $U$ and $V$ are matchings (Figure~\ref{fig:uv}). Suppose that their distance is at most $2$. Then there are a matching $M$, a plane spanning path $\Gamma_1$ in $G_U\cap G_M$ and a plane spanning path $\Gamma_2$ in $G_V\cap G_M$; if $U\sim V$ by a path $\Gamma$, take $M=V$ and $\Gamma_1=\Gamma_2=\Gamma$.
+
+We call $i$ \emph{$1$-good} if $4i+1$ and $4i+2$ are not ends of $\Gamma_1$, and \emph{$2$-good} if $4i+2$ and $4i+3$ are not ends of $\Gamma_2$.
+
+\emph{Claim 1. If $i$ is $1$-good, $\Gamma_1$ contains $\{4i,4i+1\}$, $\{4i+1,4i+3\}$ and $\{4i+2,4i+4\}$.} The edge $\{4i,4i+3\}$ of $U$ cuts off $4i+1$ and $4i+2$, which are partners. So the only neighbours of the $q$-point $4i+1$ in $G_U$ are $4i$ and $4i+3$. The $p$-point $4i+2$ has in $G_U$ only the neighbours $4i$, $4i+3$ and $4i+4$, the first and the last by hull edges. It is not joined to both $4i$ and $4i+3$ in $\Gamma_1$, since this would close a cycle. So $\{4i+2,4i+4\}$ is in $\Gamma_1$.
+
+\emph{Claim 2. If $i$ is $2$-good, $\Gamma_2$ contains $\{4i+1,4i+3\}$, $\{4i+3,4i+4\}$ and $\{4i,4i+2\}$.} This is the mirror image.
+
+\emph{Claim 3. If $i$ is $1$-good and $2$-good, $M$ contains $\{4i+1,4i+2\}$ or $\{4i+2,4i+3\}$.} The edge $\{4i+1,4i+3\}$ is in $\Gamma_1$, so $M$ matches $4i+2$ to one of its neighbours in $W$ or by a hull edge. But the hull edges $\{4i+2,4i+4\}$ and $\{4i,4i+2\}$ are in $\Gamma_1$ and $\Gamma_2$, respectively.
+
+\emph{Claim 4. It is impossible that $i-1$ is $1$-good, $i$ is $1$-good and $2$-good, and $i+1$ is $2$-good.} If $\{4i+1,4i+2\}\in M$, this edge is not in $\Gamma_2$, so the neighbours of $4i+2$ in $\Gamma_2$ are $4i$ and $4i+4$. Then $4i+4$ has in $\Gamma_2$ the neighbours $4i+2$, $4i+3$ and, by Claim~2 for $i+1$, $4i+6$, a contradiction. If $\{4i+2,4i+3\}\in M$, the neighbours of $4i+2$ in $\Gamma_1$ are $4i$ and $4i+4$, and $4i$ has in $\Gamma_1$ the neighbours $4i+1$, $4i+2$ and, by Claim~1 for $i-1$, $4i-2$, a contradiction.
+
+The path $\Gamma_1$ has two ends, so at most two $i$ are not $1$-good, and each of them excludes $i$ and $i+1$ as the middle index in Claim~4. In the same way at most two $i$ are not $2$-good, and each excludes $i$ and $i-1$. So at most $8$ indices are excluded. If $n=2k$, every one of the $k$ indices, taken modulo $k$, can be the middle index, so Claim~4 gives a contradiction for $k\ge9$, that is, for every even $n\ge18$. In general $1,\dots,k-2$ can be the middle index, which gives a contradiction for $k\ge11$. Such a $k$ with $2k\le n$ exists for every $n\ge22$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.8]
+\newcommand{\octset}{\foreach \i/\x/\y in {0/0/2.4,1/0.78/1.88,2/1.7/1.7,3/1.88/0.78,4/2.4/0,5/1.88/-0.78,6/1.7/-1.7,7/0.78/-1.88,8/0/-2.4,9/-0.78/-1.88,10/-1.7/-1.7,11/-1.88/-0.78,12/-2.4/0,13/-1.88/0.78,14/-1.7/1.7,15/-0.78/1.88}{\coordinate (o\i) at (\x,\y);}
+\draw[hl] (o0)--(o2)--(o4)--(o6)--(o8)--(o10)--(o12)--(o14)--cycle;}
+\newcommand{\octpts}{\foreach \i in {0,2,...,14}{\node[pt] at (o\i){};}\foreach \i in {1,3,...,15}{\node[op] at (o\i){};}
+\foreach \i/\p in {0/above,2/above right,4/right,6/below right,8/below,10/below left,12/left,14/above left}{\node[\p,font=\scriptsize] at (o\i){$\i$};}
+\foreach \i/\x/\y in {1/0.62/1.55,3/1.5/0.62,5/1.5/-0.62,7/0.62/-1.5,9/-0.62/-1.5,11/-1.45/-0.62,13/-1.45/0.62,15/-0.62/1.55}{\node[font=\scriptsize] at (\x,\y){$\i$};}}
+\octset\draw[mA] (o0)--(o3) (o1)--(o2) (o4)--(o7) (o5)--(o6) (o8)--(o11) (o9)--(o10) (o12)--(o15) (o13)--(o14);\octpts
+\node[font=\small] at (0,0) {$U$};
+\begin{scope}[shift={(7,0)}]\octset\draw[mA] (o1)--(o4) (o2)--(o3) (o5)--(o8) (o6)--(o7) (o9)--(o12) (o10)--(o11) (o13)--(o0) (o14)--(o15);\octpts
+\node[font=\small] at (0,0) {$V$};\end{scope}
+\end{tikzpicture}
+\caption{The matchings $U$ and $V$ of the proof of Proposition~\ref{prop:three} for $n=8$ and $k=4$. For $n=18$ and $k=9$ they have no common neighbour.}\label{fig:uv}
+\end{figure}
+
+\section{Computations}\label{sec:comp}
+
+All computations use integers only. They decide the following finite statements. In each case the matchings are listed completely, and for each pair of matchings, up to symmetry, one of the programs decides by an exhaustive search among the segments that are allowed for both whether a common tree, caterpillar or path exists.
+
+\emph{Convex position.} All sets of $2n$ points in convex position have the same crossings, so one set is enough for each $n$. For $6$ points there are $5$ matchings, and all of them are isolated in $\DCG_S(\T)$. For $8$ points there are $14$, and the components of $\DCG_S(\T)$ have $8$, $3$ and $3$ vertices. For $10$ points there are $42$, and both $\DCG_S(\T)$ and $\DCG_S(\CC)$ are connected. This is used in the proofs of Theorems~\ref{thm:A} and~\ref{thm:E}. The results for trees agree with those in \cite{AOPPT20}.
+
+\emph{Double circles.} By Lemma~\ref{lem:cross} the graph $\DCG_S(\PP)$ depends only on $n$. For $n=3,4,5,6,7,8$ a double circle has $11$, $38$, $137$, $520$, $2039$ and $8202$ matchings, and the diameter of $\DCG_S(\PP)$ is $2$ in all cases.
+
+\emph{Sets of $6$ and $8$ points.} Two sets have the same \emph{order type} if there is a bijection between them that preserves or reverses the orientation of all triples. The graphs $\DCG_S(\HH)$ considered here depend only on the order type. There are $16$ order types of $6$ points and $3315$ of $8$ points, no three on a line \cite{AAK02}. We generated representatives by moving points at random and found exactly these numbers of different types, so the lists are complete. Two programs check that the types are pairwise different.
+
+\begin{proposition}\label{prop:types}
+Among the $16$ order types of $6$ points and the $3315$ order types of $8$ points, $\DCG_S(\T)$, $\DCG_S(\C)$ and $\DCG_S(\CC)$ are connected for all but convex position. The graph $\DCG_S(\PP)$ is connected for $9$ of the types of $6$ points, namely all $6$ with three hull points and $3$ of the $6$ with four hull points, and for $3306$ of the types of $8$ points, namely those with at most six hull points.
+\end{proposition}
+
+We are not aware of an earlier source for the numbers of connected graphs. The part on trees agrees with Theorem~\ref{thm:A}.
+
+\paragraph{Verification.} Each statement was decided by at least two programs that share no code. For trees the two methods are different: one program searches for a common tree for each pair of matchings, the other lists all plane spanning trees and joins all matchings to which a tree is disjoint compatible. The same holds for paths on $6$ and $8$ points, where the second program lists all spanning paths. For double circles, one program uses the coordinates of the points and the other only the word $W$.
+
+\paragraph{Formalization.} The supplementary material contains Lean~4 proofs of the following statements, none of which assumes an unproved step. For Theorem~\ref{thm:A}, and for all convex polygons with real coordinates: no two different matchings of a hexagon are adjacent in $\DCG_S(\T)$ (\texttt{convex6\_\allowbreak isolated}), for an octagon this graph has exactly three components, with $8$, $3$ and $3$ matchings (\texttt{convex8\_\allowbreak components}), and for a $10$-gon it is connected (\texttt{convex10\_\allowbreak connected}). For Theorem~\ref{thm:C}: the path graph of the six points in Figure~\ref{fig:six} is connected (\texttt{sixPoint\_\allowbreak path\_\allowbreak connected}), and for every double circle in the plane, the crossing rule of Lemma~\ref{lem:cross} (\texttt{crossing\_\allowbreak doubleCircle}) and Proposition~\ref{prop:three} (\texttt{doubleCircle\_\allowbreak plane\_\allowbreak dist\_\allowbreak ge\_\allowbreak three}) hold. For Theorem~\ref{thm:D}: Lemma~\ref{lem:cutcrit} (\texttt{no\_\allowbreak spanning\_\allowbreak path\_\allowbreak of\_\allowbreak cut}), and a matching to which it applies is an isolated vertex (\texttt{isolated\_\allowbreak of\_\allowbreak cut}).
+
+Not formalized are Theorem~\ref{thm:A} for all other sets, Theorem~\ref{thm:B}, the connectivity in Theorem~\ref{thm:C} beyond the six points and all its upper bounds on the diameter, the geometric part of Theorem~\ref{thm:D}(a), Theorem~\ref{thm:D}(b), Theorem~\ref{thm:E} and Proposition~\ref{prop:types}.
+
+\section{Open questions}\label{sec:open}
+
+\begin{question}
+Is $\DCG_S(\C)$, or even $\DCG_S(\CC)$, connected for every set $S$ of at least $6$ points that is not in convex position? By Proposition~\ref{prop:types} this is true for $6$ and $8$ points, and by Theorem~\ref{thm:E} for wheel sets and for generalized double circles.
+\end{question}
+
+\begin{question}
+What is the order of growth of the largest diameter of $\DCG_S(\T)$ over all sets $S$ of $2n$ points? By Theorem~\ref{thm:B} it lies, up to constant factors, between $\log n/\log\log n$ and $\log n$.
+\end{question}
+
+\begin{question}
+What is the diameter of $\DCG_S(\PP)$ for the double circle on $2n$ points when $n$ is large? By Theorem~\ref{thm:C} it is between $3$ and $6$.
+\end{question}
+
+\begin{question}
+For which sets $S$ is $\DCG_S(\PP)$ connected? In particular, how many hull points, compared with the number $i$ of interior points, force an isolated vertex? By Theorem~\ref{thm:D} the number $\max(12,3i+9)$ is enough, and by Theorem~\ref{thm:C} $i$ hull points are not enough.
+\end{question}
+
+\section*{Acknowledgements}
+Bal\'azs Pej\'o was supported by the J\'anos Bolyai Research Scholarship of the Hungarian Academy of Sciences (BO/00148/26).
+
+\section*{Declaration of generative AI use}
+Bal\'azs Pej\'o, working with Claude Opus, found the results of this paper. Claude Opus wrote the arguments, the programs and the text, and Claude Fable and Claude Mythos checked them. The author takes full responsibility for the content of the published article.
+
+\section*{Data availability statement}
+The supplementary material, available at \url{https://github.com/pidzso/gg16}, contains representatives of the order types of $6$ and $8$ points, the programs that decide the computed parts of Theorems~\ref{thm:A}, \ref{thm:C} and~\ref{thm:E} and Proposition~\ref{prop:types}, second programs for these statements, control cases with known answers, and the Lean~4 formalization described in Section~\ref{sec:comp}.
+
+{\small\begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
+
+\bibitem{AAM15} O. Aichholzer, A. Asinowski, T. Miltzow, Disjoint compatibility graph of non-crossing matchings of points in convex position, \emph{Electron. J. Combin.} 22 (2015), no.~1, Paper P1.65. \url{https://doi.org/10.37236/4403}
+
+\bibitem{AAK02} O. Aichholzer, F. Aurenhammer, H. Krasser, Enumerating order types for small point sets with applications, \emph{Order} 19 (2002) 265--281. \url{https://doi.org/10.1023/A:1021231927255}
+
+\bibitem{CGM09} O. Aichholzer, S. Bereg, A. Dumitrescu, A. Garc\'ia, C. Huemer, F. Hurtado, M. Kano, A. M\'arquez, D. Rappaport, S. Smorodinsky, D. Souvaine, J. Urrutia, D. R. Wood, Compatible geometric matchings, \emph{Comput. Geom.} 42 (2009) 617--626. \url{https://doi.org/10.1016/j.comgeo.2008.12.005}
+
+\bibitem{AKMOPV23} O. Aichholzer, K. Knorr, W. Mulzer, J. Obenaus, R. Paul, B. Vogtenhuber, Flipping plane spanning paths, in: \emph{WALCOM: Algorithms and Computation}, Lecture Notes in Comput. Sci. 13973, Springer, 2023, pp. 49--60. \url{https://doi.org/10.1007/978-3-031-27051-2_5}. Numbering as in arXiv:2202.10831v2.
+
+\bibitem{AOPPT20} O. Aichholzer, J. Obmann, P. Pat\'ak, D. Perz, J. Tkadlec, Disjoint tree-compatible plane perfect matchings, in: \emph{36th European Workshop on Computational Geometry (EuroCG 2020)}, 2020, pp. 56:1--56:8.
+
+\bibitem{AOPPTV22} O. Aichholzer, J. Obmann, P. Pat\'ak, D. Perz, J. Tkadlec, B. Vogtenhuber, Disjoint compatibility via graph classes, in: \emph{Graph-Theoretic Concepts in Computer Science (WG 2022)}, Lecture Notes in Comput. Sci. 13453, Springer, 2022, pp. 16--28. \url{https://doi.org/10.1007/978-3-031-15914-5_2}. Quotations and numbering as in arXiv:2409.03579v1.
+
+\bibitem{Ben16} V. I. Benediktovich, Non-crossing configurations in complements of geometric graphs and disjoint compatibility, \emph{Doklady of the National Academy of Sciences of Belarus} 60 (2016), no.~4, 8--16 (in Russian). \url{https://doklady.belnauka.by/jour/article/view/324}
+
+\bibitem{BMPT25} C. Binucci, F. Montecchiani, D. Perz, A. Tappini, Flipping plane perfect matchings beyond convex point sets, preprint, arXiv:2503.02842v2, 2026.
+
+\bibitem{BRUW09} K. Buchin, A. Razen, T. Uno, U. Wagner, Transforming spanning trees: a lower bound, \emph{Comput. Geom.} 42 (2009) 724--730. \url{https://doi.org/10.1016/j.comgeo.2008.03.005}
+
+\bibitem{CSY13} P. Calka, T. Schreiber, J. E. Yukich, Brownian limits, local limits and variance asymptotics for convex hulls in the ball, \emph{Ann. Probab.} 41 (2013) 50--108. \url{https://doi.org/10.1214/11-AOP707}
+
+\bibitem{CY14} P. Calka, J. E. Yukich, Variance asymptotics for random polytopes in smooth convex bodies, \emph{Probab. Theory Related Fields} 158 (2014) 435--463. \url{https://doi.org/10.1007/s00440-013-0484-1}
+
+\bibitem{CDJK07} J. \v{C}ern\'y, Z. Dvo\v{r}\'ak, V. Jel\'inek, J. K\'ara, Noncrossing Hamiltonian paths in geometric graphs, \emph{Discrete Appl. Math.} 155 (2007) 1096--1105. \url{https://doi.org/10.1016/j.dam.2005.12.010}
+
+\bibitem{HHN02} C. Hernando, F. Hurtado, M. Noy, Graphs of non-crossing perfect matchings, \emph{Graphs Combin.} 18 (2002) 517--532. \url{https://doi.org/10.1007/s003730200038}
+
+\bibitem{HT03} M. Hoffmann, C. D. T\'oth, Segment endpoint visibility graphs are Hamiltonian, \emph{Comput. Geom.} 26 (2003) 47--68. \url{https://doi.org/10.1016/S0925-7721(02)00172-4}
+
+\bibitem{HHNR05} M. E. Houle, F. Hurtado, M. Noy, E. Rivera-Campo, Graphs of triangulations and perfect matchings, \emph{Graphs Combin.} 21 (2005) 325--331. \url{https://doi.org/10.1007/s00373-005-0615-2}
+
+\bibitem{IST13} M. Ishaque, D. L. Souvaine, C. D. T\'oth, Disjoint compatible geometric matchings, \emph{Discrete Comput. Geom.} 49 (2013) 89--131. \url{https://doi.org/10.1007/s00454-012-9466-9}
+
+\bibitem{PW18} A. Pilz, E. Welzl, Order on order types, \emph{Discrete Comput. Geom.} 59 (2018) 886--922. \url{https://doi.org/10.1007/s00454-017-9912-9}. Numbering as in the SoCG 2015 version, \url{https://doi.org/10.4230/LIPIcs.SOCG.2015.285}.
+
+\bibitem{Raz08} A. Razen, A lower bound for the transformation of compatible perfect matchings, in: \emph{24th European Workshop on Computational Geometry (EuroCG 2008)}, 2008, pp. 115--118.
+
+\bibitem{Raz09} A. Razen, \emph{Crossing-free configurations on planar point sets}, Dissertation ETH No. 18607, ETH Zurich, 2009. \url{https://doi.org/10.3929/ethz-a-005902005}
+
+\bibitem{RW17} A. J. Ruiz-Vargas, E. Welzl, Crossing-free perfect matchings in wheel point sets, in: \emph{A Journey Through Discrete Mathematics}, Springer, 2017, pp. 735--764. \url{https://doi.org/10.1007/978-3-319-44479-6_30}
+
+\end{thebibliography}}
+
+\end{document}
