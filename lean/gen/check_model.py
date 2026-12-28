@@ -1,6 +1,6 @@
 # Exact check, independent of the Lean files, of the double circles of `model` for 3 <= n <= 9:
 # every clause of IsDoubleCircle, and the crossing rule of the label model on all pairs of segments;
-# then the matchings U and V for n = 18, 20, 22, ..., 30 (perfect, plane in the label model).
+# then the matchings U and V for n = 18, ..., 30 (perfect, plane in the label model).
 from fractions import Fraction as F
 from itertools import combinations
 

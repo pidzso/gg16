@@ -1023,6 +1023,48 @@ theorem exists_doubleCircle {n : ℕ} (hn : 3 ≤ n) : IsDoubleCircle n (model n
 
 end Existence
 
+/-! ## The six points of Figure 2 -/
+
+/-- The six points of Figure 2 in the order `p_0, q_0, p_1, q_1, p_2, q_2`. -/
+noncomputable def fig2 (v : Fin (2 * 3)) : ℝ × ℝ :=
+  if v.val = 0 then (0, 0) else if v.val = 1 then (5, 1) else if v.val = 2 then (12, 0)
+  else if v.val = 3 then (8, 5) else if v.val = 4 then (6, 12) else (3, 5)
+
+/-- The six points of Figure 2 are a double circle with `n = 3`. -/
+theorem fig2_isDoubleCircle : IsDoubleCircle 3 fig2 := by
+  refine ⟨le_refl 3, ?_, ?_, ?_⟩
+  · intro i j k hi hj hk hij hjk
+    rw [Fin.lt_def] at hij hjk
+    have := k.isLt
+    have hi' : i.val = 0 := by omega
+    have hj' : j.val = 2 := by omega
+    have hk' : k.val = 4 := by omega
+    simp only [fig2, hi', hj', hk', orient]
+    norm_num
+  · rintro a b c z ⟨h1, h2, h3⟩ hz
+    have := a.isLt
+    have := c.isLt
+    have := z.isLt
+    have hc : c.val = (a.val + 2) % 6 := by omega
+    have ha : a.val = 0 ∨ a.val = 2 ∨ a.val = 4 := by omega
+    have hz' : z.val = 1 ∨ z.val = 3 ∨ z.val = 5 := by omega
+    rcases ha with ha | ha | ha <;> rcases hz' with hz' | hz' | hz' <;>
+      (simp only [fig2, hc, ha, hz', orient]; norm_num)
+  · rintro a b c z ⟨h1, h2, h3⟩ hza hzb hzc
+    have := a.isLt
+    have := c.isLt
+    have := z.isLt
+    have hza' : z.val ≠ a.val := fun h => hza (Fin.ext h)
+    have hzb' : z.val ≠ b.val := fun h => hzb (Fin.ext h)
+    have hzc' : z.val ≠ c.val := fun h => hzc (Fin.ext h)
+    have hc : c.val = (a.val + 2) % 6 := by omega
+    have ha : a.val = 0 ∨ a.val = 2 ∨ a.val = 4 := by omega
+    have hz' : z.val = 0 ∨ z.val = 1 ∨ z.val = 2 ∨ z.val = 3 ∨ z.val = 4 ∨ z.val = 5 := by omega
+    rcases ha with ha | ha | ha <;> rcases hz' with hz' | hz' | hz' | hz' | hz' | hz' <;>
+      first
+        | omega
+        | (simp only [fig2, hc, h2, ha, hz', orient]; norm_num)
+
 end GG16
 
 #print axioms GG16.doubleCircle_edist_ge_three
@@ -1030,3 +1072,4 @@ end GG16
 #print axioms GG16.crossing_doubleCircle
 #print axioms GG16.doubleCircle_plane_dist_ge_three
 #print axioms GG16.exists_doubleCircle
+#print axioms GG16.fig2_isDoubleCircle
